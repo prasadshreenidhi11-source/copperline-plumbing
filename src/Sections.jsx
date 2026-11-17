@@ -97,7 +97,9 @@ export function PriceBook() {
         <div className="sec-head rv">
           <div>
             <Eyebrow>Price and book</Eyebrow>
-            <h2>Your exact price, then pick a time.</h2>
+            <h2>
+              Your exact price, <em>then pick a time.</em>
+            </h2>
           </div>
           <p className="sec-note">
             No "from" prices and no quote visit for homes. The price you see is what you pay, including GST, parts
@@ -310,7 +312,9 @@ export function HomeCheck() {
       <div className="wrap hc">
         <div className="hc-copy rv">
           <Eyebrow>Every visit</Eyebrow>
-          <h2>Built around a whole-home check.</h2>
+          <h2>
+            Built around a <em>whole-home check.</em>
+          </h2>
           <p className="sec-text">
             Plumbers usually fix the one thing and leave. Ours tick through the rest of the house, room by room. It
             is the report we text you after the visit, with photos, so small leaks never become big bills.
@@ -406,7 +410,9 @@ export function WhyUs() {
         <div className="sec-head rv">
           <div>
             <Eyebrow>Regular clients</Eyebrow>
-            <h2>What you get that the cheap quote doesn’t.</h2>
+            <h2>
+              What you get that the <em>cheap quote doesn’t.</em>
+            </h2>
           </div>
           <p className="sec-note">
             Most of our clients came to us after a cheaper quote grew on the day. These are the four things they
@@ -474,7 +480,9 @@ export function Commercial() {
 
           <div className="com-left">
             <Eyebrow light>Commercial</Eyebrow>
-            <h2>Cafes, clinics and strata, serviced after hours.</h2>
+            <h2>
+              Cafes, clinics and strata, <em>serviced after hours.</em>
+            </h2>
 
             <h3 className="com-label">Type of site</h3>
             <div className="com-pills">
@@ -556,7 +564,9 @@ export function Areas() {
       <div className="wrap areas">
         <div className="areas-left rv">
           <Eyebrow>Where we work</Eyebrow>
-          <h2>Are we in your street?</h2>
+          <h2>
+            Are we in <em>your street?</em>
+          </h2>
           <p className="sec-text">Type your suburb. If we cover it, you will see how soon a plumber can be there.</p>
 
           <form
@@ -639,7 +649,9 @@ export function Faq() {
       <div className="wrap faq">
         <div className="faq-left rv">
           <Eyebrow>Questions</Eyebrow>
-          <h2>Before you book.</h2>
+          <h2>
+            Before <em>you book.</em>
+          </h2>
           <p className="sec-text">
             Or ring us on <a href="tel:0000000000">{PHONE}</a>, Mon to Fri 7am to 6pm, and Saturday mornings.
           </p>
@@ -783,7 +795,9 @@ export function Flow() {
           <div className="wrap jr-head">
             <div>
               <Eyebrow>How a visit works</Eyebrow>
-              <h2>From first tap to fixed tap.</h2>
+              <h2>
+                From first tap to <em>fixed tap.</em>
+              </h2>
             </div>
             <p className="jr-count" aria-hidden="true">
               <span>0{step + 1}</span> / 04
@@ -823,7 +837,31 @@ export function Footer() {
   )
 
   return (
-    <footer className="ft" id="footer-cta">
+    <>
+      <section className="cta" id="footer-cta">
+        <img className="cta-bg" src="/cta.jpg" alt="" loading="lazy" draggable="false" />
+        <div className="cta-fade" aria-hidden="true" />
+        <div className="wrap cta-inner">
+  <div className="ft-top rv">
+            <p className="ft-live">
+              <i aria-hidden="true" /> Next slot: today, 2:30 pm
+            </p>
+            <h2>
+              Your price is <em>30 seconds</em> away.
+            </h2>
+            <div className="ft-cta-btns">
+              <a className="btn btn-dark" href="#price">
+                See my price <Arrow />
+              </a>
+              <a className="btn btn-line" href="tel:0000000000">
+                Call {PHONE}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="ft">
       <div className="com-rings" aria-hidden="true">
         {rings.map((r, i) => (
           <span key={i} style={{ left: `${r.left}%`, top: `${r.top}%`, width: r.size, height: r.size, animationDuration: `${r.dur}s`, animationDelay: `${r.delay}s` }} />
@@ -831,23 +869,6 @@ export function Footer() {
       </div>
 
       <div className="wrap ft-inner">
-        <div className="ft-top rv">
-          <p className="ft-live">
-            <i aria-hidden="true" /> Next slot: today, 2:30 pm
-          </p>
-          <h2>
-            Your price is <span>30 seconds</span> away.
-          </h2>
-          <div className="ft-cta-btns">
-            <a className="btn btn-yellow" href="#price">
-              See my price <Arrow />
-            </a>
-            <a className="btn btn-ghost" href="tel:0000000000">
-              Call {PHONE}
-            </a>
-          </div>
-        </div>
-
         <div className="ft-grid">
           <div className="ft-brand">
             <p className="ft-logo">
@@ -896,5 +917,6 @@ export function Footer() {
         copperline
       </p>
     </footer>
+    </>
   )
 }

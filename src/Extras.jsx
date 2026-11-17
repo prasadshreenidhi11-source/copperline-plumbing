@@ -15,6 +15,59 @@ function Eyebrow({ children, light }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Services                                                            */
+/* ------------------------------------------------------------------ */
+
+const SERVICES = [
+  ['Emergency Plumbing', 'Fast response, 24/7 support', '#price', 'M3 11h9a5 5 0 015 5v2h-3.500v-2a1.500 1.500 0 00-1.500-1.500H3zM7.500 11V7M4.500 7h6M18.500 19.500v1.500'],
+  ['Hot Water Systems', 'Install, repair and maintain', '#hot-water', 'M8 3h8a1 1 0 011 1v15a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM10 7.500h4M12 12.500a2 2 0 100 4 2 2 0 000-4zM9.500 20v1.500M14.500 20v1.500'],
+  ['Drainage Solutions', 'Keep things flowing', '#diagnose', 'M5 4v8a4 4 0 008 0v-1a3 3 0 016 0v3M3 4h4M17 14h4M5 8h0'],
+  ['General Plumbing', 'For every home and business', '#price', 'M3.500 11.500L12 4l8.500 7.500M5.500 10v10h13V10M10 20v-6h4v6'],
+]
+
+export function Services() {
+  return (
+    <section className="sv" id="services">
+      <img className="sv-bg" src="/services.jpg" alt="" loading="lazy" draggable="false" />
+      <div className="sv-fade" aria-hidden="true" />
+      <div className="wrap sv-inner">
+        <div className="sv-copy rv">
+          <p className="sv-eyebrow">Our Services</p>
+          <h2>
+            Complete Plumbing
+            <br />
+            Solutions for <em>Your Home</em>
+          </h2>
+          <p>From urgent repairs to full installations, we deliver reliable, high-quality plumbing services, every time.</p>
+          <a className="btn btn-dark" href="#price">
+            Explore Services <Arrow />
+          </a>
+        </div>
+
+        <ul className="sv-cards rv">
+          {SERVICES.map(([title, sub, href, icon]) => (
+            <li key={title}>
+              <a className="sv-card" href={href}>
+                <span className="sv-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={icon} />
+                  </svg>
+                </span>
+                <strong>{title}</strong>
+                <small>{sub}</small>
+                <span className="sv-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* Trust tape                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -45,14 +98,14 @@ export function Tape() {
 /* Point to the problem                                                */
 /* ------------------------------------------------------------------ */
 
-// Placeholder stock photo (Unsplash). Swap for the client's own photo.
-const SPOT_PHOTO = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1500&q=80'
+// Generated with Google Flow. Swap for the client's own photo when there is one.
+const SPOT_PHOTO = '/bathroom.jpg'
 
 const SPOTS = [
   {
     id: 'shower',
     name: 'Shower',
-    x: 16,
+    x: 28,
     y: 21,
     issues: [
       ['Weak pressure', 'Usually a scaled-up shower rose or a tired mixer cartridge. We clean or replace it and test the pressure.', 'Shower repair', 149],
@@ -63,8 +116,8 @@ const SPOTS = [
   {
     id: 'bath',
     name: 'Bath taps',
-    x: 17,
-    y: 79,
+    x: 7,
+    y: 56,
     issues: [
       ['Dripping spout', 'A worn washer or ceramic cartridge. Left alone it stains the bath and adds to the water bill.', 'Tap repair', 149],
       ['Stiff or squeaky handle', 'The spindle is dry or corroded. We service it, or fit a new one if it is past saving.', 'Tap repair', 149],
@@ -74,8 +127,8 @@ const SPOTS = [
   {
     id: 'toilet',
     name: 'Toilet',
-    x: 56,
-    y: 76,
+    x: 58,
+    y: 66,
     issues: [
       ['Keeps running', 'The cistern inlet or outlet valve is letting water slip past, so it never stops topping up.', 'Toilet repair', 149],
       ['Weak or double flush', 'A worn flush valve or a partial blockage in the pan. We find which and fix it.', 'Toilet repair', 169],
@@ -85,8 +138,8 @@ const SPOTS = [
   {
     id: 'basin',
     name: 'Basin and vanity',
-    x: 77,
-    y: 59,
+    x: 84,
+    y: 54,
     issues: [
       ['Dripping tap', 'Almost always a tired washer or cartridge inside the mixer.', 'Tap repair', 149],
       ['Slow to drain', 'Hair and soap build up in the trap under the basin. We strip, clear and refit it.', 'Trap clear', 129],
@@ -96,8 +149,8 @@ const SPOTS = [
   {
     id: 'drain',
     name: 'Floor drain',
-    x: 31,
-    y: 88,
+    x: 34.500,
+    y: 89,
     issues: [
       ['Water pooling', 'The drain is partly blocked further down the line. We clear it with a jet or an eel.', 'Blocked drain clear', 229],
       ['Bad smell', 'The trap has dried out or failed, so sewer air is getting back in. A simple fix.', 'Trap repair', 149],
@@ -119,7 +172,9 @@ export function Spot() {
         <div className="sec-head rv">
           <div>
             <Eyebrow>Diagnose it</Eyebrow>
-            <h2>Point to the problem.</h2>
+            <h2>
+              Point to <em>the problem.</em>
+            </h2>
           </div>
           <p className="sec-note">
             Tap whatever is playing up in the photo, pick what it is doing, and see the likely cause and the fixed
@@ -129,7 +184,7 @@ export function Spot() {
 
         <div className="sp rv">
           <div className="sp-photo">
-            <img src={SPOT_PHOTO} alt="A bathroom with a shower, bath, toilet and vanity" loading="lazy" draggable="false" />
+            <img src={SPOT_PHOTO} alt="A cream bathroom with a shower, freestanding bath, toilet and vanity" loading="lazy" draggable="false" />
             {SPOTS.map((x, i) => (
               <button
                 type="button"
@@ -228,7 +283,9 @@ export function House() {
           <div className="wrap hs-grid">
             <div className="hs-copy">
               <Eyebrow light>Inside your walls</Eyebrow>
-              <h2>Every pipe in the house, on one visit.</h2>
+              <h2>
+                Every pipe in the house, <em>on one visit.</em>
+              </h2>
               <ol className="hs-list">
                 {HOUSE.map(([t, d], i) => (
                   <li key={t} className={i === step ? 'on' : i < step ? 'done' : ''}>
@@ -340,7 +397,9 @@ export function HotWater() {
       <div className="wrap hw" style={{ '--t': k.toFixed(3) }}>
         <div className="hw-copy rv">
           <Eyebrow>Hot water</Eyebrow>
-          <h2>Turn the dial. Feel the difference.</h2>
+          <h2>
+            Turn the dial. <em>Feel the difference.</em>
+          </h2>
           <p className="sec-text">
             Most hot water complaints come down to one small valve and the number it is set to. Drag the dial to see
             what each temperature really means at your tap.
