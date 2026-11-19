@@ -1,0 +1,395 @@
+/* ==========================================================================
+   COPPERLINE — "WHY COPPERLINE" SECOND SECTION
+   Reference: full-width video background (water + 3 image panels) with
+   left-side text overlay. Light/pale video background, navy + copper text.
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   SECTION ROOT
+───────────────────────────────────────────── */
+.wc-section {
+  position: relative;
+  width: 100%;
+  /* Match the reference aspect ratio — roughly 56 vw tall on 16:9 screens,
+     but clamp to a comfortable range */
+  min-height: clamp(480px, 56.25vw, 820px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  /* Light pale background — matches the video's own backdrop so there is
+     zero flash before the video first renders */
+  background: #edf4fc;
+}
+
+/* ─────────────────────────────────────────────
+   FULL-SECTION VIDEO
+───────────────────────────────────────────── */
+.wc-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Fill the section exactly as designed in the video */
+  object-fit: cover;
+  /*
+   * object-position: the reference shows the copper pipe at the top-centre
+   * and the three images stacked towards the right/centre.
+   * "center top" keeps the pipe visible and fills the viewport naturally.
+   */
+  object-position: center top;
+  pointer-events: none;
+  user-select: none;
+  /* Start hidden to avoid a black flash; becomes visible once the video
+     metadata has loaded (handled via CSS; the browser shows the first frame) */
+  background: #edf4fc;
+}
+
+/* ─────────────────────────────────────────────
+   LEFT-SIDE VEIL
+   Very subtle warm-white gradient so the navy/copper text on the left
+   remains readable against the pale video.  Fades out before the
+   water / image composition on the right begins.
+───────────────────────────────────────────── */
+.wc-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    /* Primary left veil */
+    linear-gradient(
+      96deg,
+      rgba(237, 244, 252, 0.88) 0%,
+      rgba(237, 244, 252, 0.72) 22%,
+      rgba(237, 244, 252, 0.44) 38%,
+      rgba(237, 244, 252, 0.14) 52%,
+      rgba(237, 244, 252, 0.00) 62%
+    ),
+    /* Bottom edge — ties into page background */
+    linear-gradient(
+      180deg,
+      rgba(237, 244, 252, 0.00) 70%,
+      rgba(237, 244, 252, 0.55) 100%
+    );
+}
+
+/* ─────────────────────────────────────────────
+   INNER LAYOUT
+───────────────────────────────────────────── */
+.wc-inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 100px) clamp(20px, 3.5vw, 60px);
+  box-sizing: border-box;
+  /* Content lives on the left half, right is left for the video artwork */
+  display: flex;
+  align-items: center;
+}
+
+/* ─────────────────────────────────────────────
+   COPY COLUMN  (left ~46 %)
+───────────────────────────────────────────── */
+.wc-copy {
+  max-width: min(520px, 46vw);
+}
+
+/* ─────────────────────────────────────────────
+   EYEBROW
+───────────────────────────────────────────── */
+.wc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(14px, 2.2vh, 24px);
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-size: clamp(10px, 0.78vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #c8923a;
+  text-transform: uppercase;
+}
+
+.wc-eyebrow__line {
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────
+   HEADING
+───────────────────────────────────────────── */
+.wc-heading {
+  margin: 0;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-size: clamp(32px, min(4.4vw, 8.5vh), 62px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #102D50;
+}
+
+.wc-heading__copper {
+  color: #D88926;
+}
+
+/* ─────────────────────────────────────────────
+   DESCRIPTION
+───────────────────────────────────────────── */
+.wc-desc {
+  margin: clamp(14px, 2.2vh, 22px) 0 0;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-size: clamp(14px, 1.05vw, 16.5px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #3a4a5c;
+  max-width: 460px;
+}
+
+/* ─────────────────────────────────────────────
+   FEATURE PILLS  (2 × 2 grid matching reference)
+───────────────────────────────────────────── */
+.wc-features {
+  list-style: none;
+  padding: 0;
+  margin: clamp(20px, 3.2vh, 34px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px);
+}
+
+.wc-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(10px, 1.2vw, 14px) clamp(12px, 1.4vw, 16px);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px -8px rgba(16, 45, 80, 0.12),
+              inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.wc-feat__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(216, 137, 38, 0.12);
+  color: #D88926;
+}
+
+.wc-feat__icon svg {
+  stroke: #D88926;
+}
+
+.wc-feat div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wc-feat strong {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-size: clamp(12px, 0.88vw, 13.5px);
+  font-weight: 700;
+  color: #102D50;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.wc-feat span {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-size: clamp(11px, 0.78vw, 12.5px);
+  font-weight: 400;
+  color: #53677F;
+  line-height: 1.3;
+}
+
+/* ─────────────────────────────────────────────
+   LEARN MORE BUTTON
+───────────────────────────────────────────── */
+.wc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(22px, 3.4vh, 36px);
+  height: 50px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #102D50;
+  color: #fff;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-size: clamp(13.5px, 1vw, 15px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px -12px rgba(16, 45, 80, 0.50),
+              inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wc-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -12px rgba(16, 45, 80, 0.60),
+              inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* ─────────────────────────────────────────────
+   SCROLL-REVEAL  (reuse project .rv pattern)
+───────────────────────────────────────────── */
+.wc-copy {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wc-section.wc-visible .wc-copy {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — TABLET  (≤ 1024px)
+───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .wc-copy {
+    max-width: min(480px, 56vw);
+  }
+
+  .wc-veil {
+    background:
+      linear-gradient(
+        96deg,
+        rgba(237, 244, 252, 0.92) 0%,
+        rgba(237, 244, 252, 0.78) 26%,
+        rgba(237, 244, 252, 0.48) 44%,
+        rgba(237, 244, 252, 0.14) 60%,
+        rgba(237, 244, 252, 0.00) 72%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(237, 244, 252, 0.00) 70%,
+        rgba(237, 244, 252, 0.60) 100%
+      );
+  }
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — NARROW TABLET  (≤ 768px)
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .wc-section {
+    min-height: clamp(560px, 90vw, 700px);
+    align-items: flex-start;
+  }
+
+  .wc-video {
+    /* On narrower screens shift focus so the water/images remain visible
+       in the right/lower portion while text sits top-left */
+    object-position: 65% top;
+  }
+
+  .wc-veil {
+    /* Wider veil on mobile so text is always readable */
+    background:
+      linear-gradient(
+        96deg,
+        rgba(237, 244, 252, 0.95) 0%,
+        rgba(237, 244, 252, 0.84) 30%,
+        rgba(237, 244, 252, 0.52) 52%,
+        rgba(237, 244, 252, 0.16) 68%,
+        rgba(237, 244, 252, 0.00) 80%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(237, 244, 252, 0.00) 60%,
+        rgba(237, 244, 252, 0.70) 100%
+      );
+  }
+
+  .wc-inner {
+    align-items: flex-start;
+    padding-top: clamp(36px, 6vw, 60px);
+  }
+
+  .wc-copy {
+    max-width: min(440px, 72vw);
+  }
+
+  .wc-features {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — MOBILE  (≤ 560px)
+───────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .wc-section {
+    min-height: 100svh;
+    align-items: flex-start;
+  }
+
+  .wc-video {
+    object-position: 60% 20%;
+  }
+
+  /* Full-width veil on tiny screens — video still visible through the bottom */
+  .wc-veil {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(237, 244, 252, 0.96) 0%,
+        rgba(237, 244, 252, 0.90) 40%,
+        rgba(237, 244, 252, 0.60) 65%,
+        rgba(237, 244, 252, 0.00) 100%
+      ),
+      linear-gradient(
+        96deg,
+        rgba(237, 244, 252, 0.95) 0%,
+        rgba(237, 244, 252, 0.00) 100%
+      );
+  }
+
+  .wc-copy {
+    max-width: 100%;
+  }
+
+  .wc-features {
+    grid-template-columns: 1fr;
+  }
+
+  .wc-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   REDUCED MOTION
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .wc-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .wc-btn {
+    transition: none !important;
+  }
+}

@@ -1,748 +1,764 @@
 ﻿/* ==========================================================================
-   PREMIUM CINEMATIC HERO — DANIEL FLEXFLOW
-   Reference 1: Hero Border Radius & Overall Layout Structure
-   Reference 2: Brand Typography Colour & Curved Bottom Divider / Yellow CTA
+   COPPERLINE — HERO SECTION
+   Reference: premium plumbing hero with video background, left-side content,
+   seamless gradient blend (no hard white edge), and floating trust badge.
    ========================================================================== */
 
-.premium-hero {
-  position: relative;
-  width: calc(100% - 16px); /* Reduced outer white gap while retaining subtle intentional margin matching reference */
-  max-width: 1880px;
-  margin: 6px auto 0 auto;
-  min-height: calc(100vh - 12px);
-  min-height: calc(100svh - 12px);
-  padding-top: 100px;
-  padding-bottom: 70px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  /*
-    NOTE: overflow is visible on the outer container so the circular CTA
-    and curved divider can hang into the next section naturally without being sliced.
-  */
-  overflow: visible;
-  border-radius: 36px;
-  background: #0d1217;
-  color: #ffffff;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  box-sizing: border-box;
-  box-shadow: 0 30px 80px -20px rgba(10, 15, 25, 0.45);
+/* ─────────────────────────────────────────────
+   COLOR TOKENS
+───────────────────────────────────────────── */
+:root {
+  --cl-navy:    #102D50;
+  --cl-copper:  #D88926;
+  --cl-ivory:   #F8F5EF;
+  --cl-white:   #FFFFFF;
+  --cl-muted:   #53677F;
+  --cl-font:    'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* --------------------------------------------------------------------------
-   1. FULL-SCREEN CINEMATIC VIDEO BACKGROUND (CLIPPED CLEANLY HERE)
-   -------------------------------------------------------------------------- */
-.hero-video-wrapper {
+/* ─────────────────────────────────────────────
+   SECTION ROOT
+───────────────────────────────────────────── */
+.cl-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--cl-font);
+  color: var(--cl-navy);
+  background: var(--cl-ivory);
+}
+
+/* ─────────────────────────────────────────────
+   VIDEO BACKGROUND
+───────────────────────────────────────────── */
+.cl-hero__video-wrap {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
-  overflow: hidden; /* Clips background video and dark overlay to all 4 corners */
-  border-radius: 36px;
 }
 
-.hero-video-el {
+.cl-hero__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%; /* Optimized to keep plumber & plumbing action prominent */
-  user-select: none;
-  border-radius: 36px;
-  filter: brightness(1.22) contrast(1.06) saturate(1.08); /* Brighter, clearer video showing plumber & kitchen details */
-}
-
-/* Subtle cinematic dark gradient overlay - reduced opacity for brighter, clearer visuals */
-.hero-cinematic-overlay {
-  position: absolute;
-  inset: 0;
-  border-radius: 36px;
-  background: radial-gradient(
-    circle at 50% 40%,
-    rgba(14, 18, 24, 0.04) 0%,
-    rgba(10, 14, 19, 0.22) 60%,
-    rgba(8, 11, 15, 0.45) 100%
-  ),
-  linear-gradient(
-    180deg,
-    rgba(8, 12, 16, 0.28) 0%,
-    rgba(10, 14, 20, 0.05) 25%,
-    rgba(10, 14, 20, 0.16) 65%,
-    rgba(8, 12, 16, 0.68) 100%
-  );
-  pointer-events: none;
-}
-
-/* --------------------------------------------------------------------------
-   2. HERO CONTENT CONTAINER & HIERARCHY
-   -------------------------------------------------------------------------- */
-.hero-content-container {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
-  width: 100%;
-  box-sizing: border-box;
-  padding-bottom: 24px;
-}
-
-/* --------------------------------------------------------------------------
-   3. REFINED SUPPORTING STATEMENT & DESCRIPTION (Headline & Copy)
-   -------------------------------------------------------------------------- */
-.hero-top-statement-bar {
-  display: flex;
-  justify-content: flex-end;
-  width: 100%;
-  padding-top: clamp(8px, 2.5vh, 28px);
-}
-
-.hero-statement-card {
-  max-width: 520px;
-  text-align: right;
-  animation: heroFadeSlideDown 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-lead-quote {
-  margin: 0;
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(20px, 1.75vw, 27px);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
-}
-
-.hero-sub-description {
-  margin: 14px 0 0 auto;
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(14.5px, 1.1vw, 17px);
-  font-weight: 400;
-  line-height: 1.6;
-  color: rgba(246, 244, 240, 0.95);
-  max-width: 480px;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
-}
-
-/* --------------------------------------------------------------------------
-   4. LOWER STAGE: CUSTOMER TRUST + SPLIT DANIEL FLEXFLOW TYPOGRAPHY
-   -------------------------------------------------------------------------- */
-.hero-bottom-stage {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  margin-top: auto;
-  padding-top: 30px;
-}
-
-/* Customer Trust Element */
-.hero-trust-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: clamp(12px, 2.2vh, 22px);
-  width: fit-content;
-  padding: 6px 14px 6px 8px;
-  border-radius: 999px;
-  background: rgba(18, 24, 32, 0.50);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
-  animation: heroFadeSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-}
-
-.trust-avatars {
-  display: flex;
-  align-items: center;
-}
-
-.avatar-circle {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.88);
-  margin-left: -10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  color: #ffffff;
-}
-
-.avatar-circle:first-child {
-  margin-left: 0;
-}
-
-.av-1 {
-  background: linear-gradient(135deg, #3b5066, #212c38);
-}
-
-.av-2 {
-  background: linear-gradient(135deg, #c8923a, #99681f);
-}
-
-.av-3 {
-  background: linear-gradient(135deg, #445952, #293833);
-}
-
-.trust-details {
-  display: flex;
-  flex-direction: column;
-}
-
-.trust-count {
-  font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #ffffff;
-  line-height: 1.15;
-}
-
-.trust-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
-  letter-spacing: 0.01em;
-}
-
-/* --------------------------------------------------------------------------
-   5. SPLIT BRAND TYPOGRAPHY — DANIEL (Left) and FLEXFLOW (Right)
-      Matches the user's reference image exactly:
-      - Extra tall, bold, condensed uppercase display typography
-      - Pure white top, subtle warm ivory mid-tone, translucent glassy bottom reflection
-   -------------------------------------------------------------------------- */
-.hero-brand-typography-wrapper {
-  position: relative;
-  width: 100%;
-  overflow: visible;
-  line-height: 0.82;
-  animation: heroTypographyReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
-}
-
-.hero-brand-name {
-  margin: 0;
-  padding: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  width: 100%;
-  font-family: 'Bebas Neue', 'Anton', sans-serif;
-  font-size: clamp(52px, 10.8vw, 172px);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: clamp(1px, 0.22vw, 5px);
-  line-height: 0.80;
+  /* Keep the plumber prominent - right/center area */
+  object-position: 70% 30%;
   user-select: none;
 }
 
-.brand-word {
-  display: inline-block;
-  white-space: nowrap;
-  
-  /*
-    Matches reference image (DUNNY DIVER):
-    1. Solid, bright crisp white across the top (~40%).
-    2. Warm off-white/ivory transition in the middle.
-    3. Smooth translucent fade towards the bottom (rgba(255, 255, 255, 0.25))
-       creating that signature luxury mirrored / etched glass reflection over the counter & video.
-  */
-  color: #FFFFFF;
-  background: linear-gradient(
-    180deg,
-    #FFFFFF 0%,
-    #FFFFFF 38%,
-    rgba(255, 255, 255, 0.92) 55%,
-    rgba(245, 240, 235, 0.60) 78%,
-    rgba(235, 230, 225, 0.24) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
-}
+/*
+  SEAMLESS BLEND — the most critical element.
 
-.brand-word-left {
-  text-align: left;
-  flex: 0 0 auto;
-}
+  Three layered gradients composited together:
 
-.brand-word-right {
-  text-align: right;
-  margin-left: auto;
-  flex: 0 0 auto;
-}
+  1. Left luminous veil (the main readable zone):
+     Warm ivory that starts at 90% opacity on the far left and dissolves
+     completely by ~54% of the viewport width. This is wide and gradual —
+     no hard edge, no white panel.
 
-/* --------------------------------------------------------------------------
-   6. UNIQUE CURVED SECTION DIVIDER (Reference 2)
-      Full width across bottom, smoothly integrating into all 4 corners
-   -------------------------------------------------------------------------- */
-.hero-curved-divider-container {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 90px;
-  width: 100%;
-  z-index: 10;
-  pointer-events: none;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  border-bottom-left-radius: 36px;
-  border-bottom-right-radius: 36px;
-}
+  2. Bottom radial warmth:
+     Soft warm-ivory glow anchored at the bottom-left so the trust badge
+     sits on something warm without looking like a solid block.
 
-.hero-curved-svg {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* --------------------------------------------------------------------------
-   7. CENTRAL CIRCULAR BOOKING CTA (Reference 2 — FULLY VISIBLE & ELEVATED)
-   -------------------------------------------------------------------------- */
-.hero-central-booking-anchor {
-  position: absolute;
-  left: 50%;
-  bottom: -40px; /* Perfectly centered across the curved arch */
-  transform: translateX(-50%);
-  z-index: 30; /* Elevated outside the divider so nothing clips it */
-  pointer-events: auto;
-}
-
-.hero-circular-cta-btn {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: #f5cf8e;
-  background: radial-gradient(circle at 35% 35%, #fae2b4 0%, #eebd66 65%, #dfa547 100%);
-  color: #141a24;
-  text-decoration: none;
-  box-shadow: 0 16px 36px -8px rgba(184, 126, 42, 0.5),
-              0 0 0 5px rgba(248, 244, 236, 0.75),
-              inset 0 2px 4px rgba(255, 255, 255, 0.7);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: pointer;
-}
-
-.hero-circular-cta-btn:hover {
-  transform: scale(1.06) translateY(-4px);
-  box-shadow: 0 24px 44px -8px rgba(184, 126, 42, 0.7),
-              0 0 0 6px rgba(248, 244, 236, 0.95),
-              inset 0 2px 5px rgba(255, 255, 255, 0.85);
-}
-
-.circular-text-svg {
+  3. Top strip:
+     A faint top-down fade so header links remain legible over any video frame.
+*/
+.cl-hero__blend {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: rotateCircleText 22s linear infinite;
   pointer-events: none;
+  background:
+    /* 1. Main left content veil — wide, smooth, never cuts off */
+    linear-gradient(
+      100deg,
+      rgba(248, 245, 239, 0.93) 0%,
+      rgba(248, 245, 239, 0.86) 18%,
+      rgba(248, 245, 239, 0.72) 32%,
+      rgba(248, 245, 239, 0.45) 44%,
+      rgba(248, 245, 239, 0.18) 54%,
+      rgba(248, 245, 239, 0.00) 64%
+    ),
+    /* 2. Bottom-left radial warmth for the badge area */
+    radial-gradient(
+      ellipse 55% 42% at 0% 100%,
+      rgba(248, 245, 239, 0.80) 0%,
+      rgba(248, 245, 239, 0.40) 45%,
+      rgba(248, 245, 239, 0.00) 100%
+    ),
+    /* 3. Subtle top bar — header readability */
+    linear-gradient(
+      180deg,
+      rgba(248, 245, 239, 0.40) 0%,
+      rgba(248, 245, 239, 0.00) 12%
+    );
 }
 
-.hero-circular-cta-btn:hover .circular-text-svg {
-  animation-duration: 12s;
-}
-
-.curved-text-top,
-.curved-text-bottom {
-  font-family: 'Inter', sans-serif;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  fill: #1a1e28;
-  text-transform: uppercase;
-}
-
-.cta-diagonal-arrow {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(20, 26, 36, 0.08);
-  color: #141a24;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              background 0.35s ease;
-}
-
-.hero-circular-cta-btn:hover .cta-diagonal-arrow {
-  transform: translate(2px, -2px);
-  background: rgba(20, 26, 36, 0.14);
-}
-
-/* --------------------------------------------------------------------------
-   8. ENTRANCE ANIMATIONS
-   -------------------------------------------------------------------------- */
-@keyframes heroFadeSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes heroFadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes heroTypographyReveal {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes rotateCircleText {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   9. HEADER TYPOGRAPHY & LAYOUT — WIDE, CENTERED NAV, FAR-RIGHT CTA
-   -------------------------------------------------------------------------- */
-.nav-bar {
-  background: transparent;
-  transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+/* ─────────────────────────────────────────────
+   HEADER
+───────────────────────────────────────────── */
+.cl-hero__header {
+  position: relative;
+  z-index: 20;
   width: 100%;
 }
 
-/* Extended width header container: wide, spacious, with comfortable inner padding */
-.nav-bar .nav.wrap {
-  max-width: 1880px;
-  width: calc(100% - 16px);
+.cl-hero__header-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1420px;
   margin: 0 auto;
-  padding: 0 clamp(24px, 2.5vw, 48px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 82px;
+  padding: 0 clamp(20px, 3.5vw, 56px);
+  height: 76px;
   box-sizing: border-box;
+  gap: 0;
 }
 
-/* LEFT: Logo */
-.nav-bar .logo {
-  color: #183B56;
-  text-shadow: none;
-  font-size: clamp(28px, 2.3vw, 34px);
+/* Logo */
+.cl-logo {
+  font-family: var(--cl-font);
+  font-size: clamp(22px, 2vw, 28px);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
+  color: var(--cl-navy);
+  text-decoration: none;
   flex: 0 0 auto;
   z-index: 2;
+  position: relative;
 }
 
-/* CENTER: Navigation Links horizontally centered */
-.nav-bar .nav-links {
+/* Curved underline on the logo "o" — reference style */
+.cl-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--cl-copper);
+  opacity: 0;
+}
+
+/* Desktop centered nav */
+.cl-nav {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: clamp(18px, 1.8vw, 32px);
-  margin: 0;
-  padding: 0;
+  gap: clamp(16px, 1.6vw, 28px);
   z-index: 1;
 }
 
-.nav-bar .nav-links a {
-  color: #183B56;
-  text-shadow: none;
-  font-size: clamp(15px, 1.05vw, 17px);
+.cl-nav a {
+  font-family: var(--cl-font);
+  font-size: clamp(13.5px, 1vw, 15.5px);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  color: var(--cl-navy);
+  text-decoration: none;
   white-space: nowrap;
-  transition: color 0.25s ease, opacity 0.25s ease;
-}
-
-.nav-bar .nav-links a:hover {
-  color: #0f273d;
+  letter-spacing: -0.01em;
   opacity: 0.85;
+  transition: opacity 0.22s ease, color 0.22s ease;
 }
 
-/* RIGHT: Actions (Phone number + CTA button) */
-.nav-bar .nav-actions {
+.cl-nav a:hover {
+  opacity: 1;
+  color: var(--cl-navy);
+}
+
+/* Right actions */
+.cl-header-actions {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 1.5vw, 24px);
+  gap: clamp(14px, 1.4vw, 22px);
   margin-left: auto;
   flex: 0 0 auto;
   z-index: 2;
 }
 
-.nav-bar .nav-phone {
-  color: #183B56;
-  text-shadow: none;
-  font-size: clamp(15px, 1.05vw, 17px);
+.cl-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--cl-font);
+  font-size: clamp(13.5px, 1vw, 15px);
   font-weight: 600;
+  color: var(--cl-navy);
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  opacity: 0.9;
+  transition: opacity 0.22s ease;
+}
+
+.cl-phone:hover {
+  opacity: 1;
+}
+
+.cl-phone svg {
+  stroke: var(--cl-navy);
+  flex-shrink: 0;
+}
+
+/* Orange CTA button */
+.cl-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f0ae3c 0%, #D88926 100%);
+  color: #fff;
+  font-family: var(--cl-font);
+  font-size: clamp(13px, 0.95vw, 14.5px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 8px 22px -10px rgba(216, 137, 38, 0.65),
+              inset 0 1px 0 rgba(255,255,255,0.3);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cl-btn-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(216, 137, 38, 0.75),
+              inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* Hamburger (mobile) */
+.hero-nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.hero-nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cl-navy);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Mobile menu */
+.hero-nav-mobile-menu {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 20px 20px;
+  background: rgba(248, 245, 239, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(16, 45, 80, 0.12);
+  animation: mobileMenuIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mobileMenuIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-nav-mobile-menu a {
+  padding: 10px 4px;
+  font-family: var(--cl-font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cl-navy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(16, 45, 80, 0.07);
+}
+
+.hero-nav-mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+.cl-btn-cta--mobile {
+  margin-top: 10px;
+  justify-content: center;
+  border-bottom: none !important;
+}
+
+/* ─────────────────────────────────────────────
+   HERO BODY (CONTENT AREA)
+───────────────────────────────────────────── */
+.cl-hero__body {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: clamp(40px, 6vh, 80px) clamp(20px, 3.5vw, 56px) clamp(100px, 14vh, 160px);
+  max-width: 1420px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.cl-hero__content {
+  max-width: min(560px, 42vw);
+}
+
+/* Eyebrow */
+.cl-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(16px, 2.4vh, 28px);
+  font-family: var(--cl-font);
+  font-size: clamp(10px, 0.78vw, 12.5px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cl-muted);
+  text-transform: uppercase;
+}
+
+.cl-eyebrow__line {
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--cl-muted);
+  flex-shrink: 0;
+}
+
+/* Main Heading */
+.cl-heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.04em;
+}
+
+.cl-heading__navy {
+  display: block;
+  font-family: var(--cl-font);
+  font-size: clamp(38px, min(5.4vw, 10vh), 72px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  color: var(--cl-navy);
+}
+
+.cl-heading__copper {
+  display: block;
+  position: relative;
+  margin-top: 0.08em;
+  font-family: var(--cl-font);
+  font-size: clamp(34px, min(4.9vw, 9.5vh), 65px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--cl-copper);
+  /* Extra bottom room for the swoosh underline */
+  padding-bottom: 0.22em;
+}
+
+/* Curved swoosh underline */
+.cl-heading__swoosh {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 70%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Description */
+.cl-description {
+  margin: clamp(16px, 2.6vh, 28px) 0 0;
+  font-family: var(--cl-font);
+  font-size: clamp(14.5px, 1.1vw, 17px);
+  line-height: 1.65;
+  font-weight: 400;
+  color: #3a4a5c;
+  max-width: 480px;
+}
+
+/* CTA row */
+.cl-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+  margin-top: clamp(22px, 3.6vh, 38px);
+}
+
+/* Primary navy button */
+.cl-btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  white-space: nowrap;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--cl-navy);
+  color: var(--cl-white);
+  font-family: var(--cl-font);
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 600;
   letter-spacing: -0.01em;
-  transition: opacity 0.25s ease;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 12px 30px -12px rgba(16, 45, 80, 0.55),
+              inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nav-bar .nav-phone:hover {
+.cl-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -14px rgba(16, 45, 80, 0.65),
+              inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+/* Trust indicator inline */
+.cl-trust-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cl-trust-divider {
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: rgba(16, 45, 80, 0.2);
+  flex-shrink: 0;
+}
+
+.cl-trust-icon {
+  flex-shrink: 0;
+  stroke: var(--cl-navy);
   opacity: 0.85;
 }
 
-.nav-bar .nav-phone svg {
-  stroke: #183B56;
-  width: 19px;
-  height: 19px;
+.cl-trust-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
 }
 
-/* Right CTA Button sizing & typography */
-.nav-bar .btn-yellow {
-  font-size: clamp(14.5px, 1vw, 16px);
-  font-weight: 600;
+.cl-trust-text strong {
+  font-family: var(--cl-font);
+  font-size: clamp(13px, 0.95vw, 14.5px);
+  font-weight: 700;
+  color: var(--cl-navy);
   letter-spacing: -0.01em;
-  height: 44px;
-  padding: 0 22px;
 }
 
-/* Stuck / Scrolled state maintains consistent dark blue navigation */
-.nav-bar.is-stuck {
-  background: rgba(250, 246, 239, 0.94);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 4px 20px -5px rgba(20, 26, 40, 0.15);
+.cl-trust-text span {
+  font-family: var(--cl-font);
+  font-size: clamp(12px, 0.85vw, 13.5px);
+  font-weight: 500;
+  color: var(--cl-muted);
 }
 
-.nav-bar.is-stuck .logo {
-  color: #183B56;
-  font-size: clamp(28px, 2.3vw, 34px);
+/* ─────────────────────────────────────────────
+   BOTTOM SERVICE BADGE
+───────────────────────────────────────────── */
+.cl-service-badge {
+  position: absolute;
+  bottom: clamp(24px, 4vh, 44px);
+  left: clamp(20px, 3.5vw, 56px);
+  z-index: 15;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 60px;
+  box-shadow: 0 8px 32px -12px rgba(16, 45, 80, 0.18),
+              inset 0 1px 0 rgba(255,255,255,0.8);
+
+  padding: 10px 22px;
+  /* Animate in */
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
 }
 
-.nav-bar.is-stuck .nav-links a {
-  color: #183B56;
+.cl-hero.is-ready .cl-service-badge {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.nav-bar.is-stuck .nav-links a:hover {
-  color: #0f273d;
+.cl-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 16px;
 }
 
-.nav-bar.is-stuck .nav-phone {
-  color: #183B56;
+.cl-badge-item:first-child {
+  padding-left: 0;
 }
 
-.nav-bar.is-stuck .nav-phone svg {
-  stroke: #183B56;
+.cl-badge-item:last-child {
+  padding-right: 0;
 }
 
-@media (max-width: 1200px) {
-  .nav-bar .nav.wrap {
-    width: calc(100% - 14px);
-    padding: 0 12px;
-  }
+.cl-badge-item svg {
+  flex-shrink: 0;
+  stroke: var(--cl-navy);
 }
 
-@media (max-width: 1080px) {
-  .nav-bar .nav-links {
-    display: none;
-  }
-  .nav-bar .nav.wrap {
-    width: calc(100% - 14px);
-    padding: 0 10px;
-    height: 74px;
-  }
+.cl-badge-text strong {
+  display: block;
+  font-family: var(--cl-font);
+  font-size: clamp(11.5px, 0.85vw, 13px);
+  font-weight: 600;
+  color: var(--cl-navy);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
-@media (max-width: 640px) {
-  .nav-bar .nav.wrap {
-    width: calc(100% - 10px);
-    padding: 0 8px;
-    height: 66px;
-  }
-  .nav-bar .nav-phone {
-    display: none;
-  }
+.cl-badge-sep {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: rgba(16, 45, 80, 0.15);
+  flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   10. RESPONSIVE DESIGN (Desktop, Laptop, Tablet, Mobile)
-   -------------------------------------------------------------------------- */
-@media (max-width: 1200px) {
-  .hero-brand-name {
-    font-size: clamp(54px, 12vw, 160px);
-  }
+/* ─────────────────────────────────────────────
+   ENTRANCE ANIMATIONS
+───────────────────────────────────────────── */
+.cl-eyebrow,
+.cl-heading,
+.cl-description,
+.cl-cta-row {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (max-width: 1080px) {
-  .premium-hero {
-    width: calc(100% - 14px);
-    margin-top: 5px;
-    border-radius: 28px;
-  }
-  .hero-video-wrapper,
-  .hero-video-el,
-  .hero-cinematic-overlay {
-    border-radius: 28px;
-  }
-  .hero-curved-divider-container {
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
-  }
-  .hero-top-statement-bar {
-    justify-content: flex-end;
-  }
-  .hero-statement-card {
-    max-width: 440px;
-  }
-  .hero-brand-name {
-    font-size: clamp(46px, 10.5vw, 125px);
-  }
-}
+.cl-hero.is-ready .cl-eyebrow   { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
+.cl-hero.is-ready .cl-heading   { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
+.cl-hero.is-ready .cl-description { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
+.cl-hero.is-ready .cl-cta-row  { opacity: 1; transform: translateY(0); transition-delay: 0.30s; }
 
-@media (max-width: 768px) {
-  .premium-hero {
-    width: calc(100% - 10px);
-    min-height: 94vh;
-    padding-top: 86px;
-    padding-bottom: 60px;
-    border-radius: 24px;
-    margin-top: 4px;
+/* ─────────────────────────────────────────────
+   RESPONSIVE — TABLET (≤ 1100px)
+───────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .cl-hero__content {
+    max-width: min(520px, 54vw);
   }
-  .hero-video-wrapper,
-  .hero-video-el,
-  .hero-cinematic-overlay {
-    border-radius: 24px;
-  }
-  .hero-curved-divider-container {
-    height: 75px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-  }
-  .hero-top-statement-bar {
-    justify-content: flex-start;
-    padding-top: 16px;
-  }
-  .hero-statement-card {
-    text-align: left;
-    max-width: 100%;
-  }
-  .hero-sub-description {
-    margin: 8px 0 0 0;
-  }
-  .hero-bottom-stage {
-    padding-top: 24px;
-  }
-  .hero-brand-name {
-    flex-direction: row;
-    justify-content: space-between;
-    font-size: clamp(38px, 9.5vw, 76px);
-    letter-spacing: 1.5px;
-    line-height: 0.95;
-  }
-  .hero-central-booking-anchor {
-    bottom: -32px;
-  }
-  .hero-circular-cta-btn {
-    width: 104px;
-    height: 104px;
-  }
-  .cta-diagonal-arrow {
-    width: 34px;
-    height: 34px;
-  }
-  .curved-text-top,
-  .curved-text-bottom {
-    font-size: 8.5px;
-    letter-spacing: 0.12em;
-  }
-}
 
-@media (max-width: 520px) {
-  .premium-hero {
-    width: calc(100% - 8px);
-    margin-top: 3px;
-    border-radius: 20px;
+  .cl-nav {
+    gap: clamp(10px, 1.2vw, 18px);
   }
-  .hero-video-wrapper,
-  .hero-video-el,
-  .hero-cinematic-overlay {
-    border-radius: 20px;
-  }
-  .hero-curved-divider-container {
-    height: 65px;
-    border-bottom-left-radius: 20px;
-    border-bottom-right-radius: 20px;
-  }
-  .hero-trust-badge {
-    gap: 10px;
-    padding: 4px 10px 4px 6px;
-  }
-  .avatar-circle {
-    width: 28px;
-    height: 28px;
-  }
-  .trust-count {
+
+  .cl-nav a {
     font-size: 13.5px;
   }
-  .trust-label {
-    font-size: 10px;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — TABLET narrow (≤ 900px)
+   Nav collapses to hamburger
+───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .cl-nav {
+    display: none;
   }
-  .hero-brand-name {
-    font-size: clamp(32px, 9vw, 50px);
+
+  .cl-phone {
+    display: none;
   }
-  .hero-central-booking-anchor {
-    bottom: -28px;
+
+  .cl-header-actions .cl-btn-cta {
+    display: none;
   }
-  .hero-circular-cta-btn {
-    width: 90px;
-    height: 90px;
+
+  .hero-nav-hamburger {
+    display: flex;
+    margin-left: auto;
   }
-  .curved-text-top,
-  .curved-text-bottom {
-    font-size: 7.5px;
+
+  .cl-hero__content {
+    max-width: min(520px, 72vw);
   }
-  .cta-diagonal-arrow {
-    width: 28px;
+
+  .cl-hero__blend {
+    background:
+      linear-gradient(
+        100deg,
+        rgba(248, 245, 239, 0.95) 0%,
+        rgba(248, 245, 239, 0.88) 20%,
+        rgba(248, 245, 239, 0.72) 38%,
+        rgba(248, 245, 239, 0.40) 55%,
+        rgba(248, 245, 239, 0.12) 68%,
+        rgba(248, 245, 239, 0.00) 78%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 0% 100%,
+        rgba(248, 245, 239, 0.85) 0%,
+        rgba(248, 245, 239, 0.40) 50%,
+        rgba(248, 245, 239, 0.00) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(248, 245, 239, 0.45) 0%,
+        rgba(248, 245, 239, 0.00) 14%
+      );
+  }
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — MOBILE (≤ 640px)
+───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .cl-hero__header-inner {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .hero-nav-mobile-menu {
+    top: 64px;
+    padding: 10px 16px 16px;
+  }
+
+  .cl-hero__body {
+    padding: 28px 20px 110px;
+    align-items: flex-start;
+    padding-top: clamp(32px, 5vh, 60px);
+  }
+
+  .cl-hero__content {
+    max-width: 100%;
+  }
+
+  /* On mobile, extend the blend so text is fully readable */
+  .cl-hero__blend {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(248, 245, 239, 0.90) 0%,
+        rgba(248, 245, 239, 0.80) 35%,
+        rgba(248, 245, 239, 0.50) 60%,
+        rgba(248, 245, 239, 0.15) 80%,
+        rgba(248, 245, 239, 0.00) 100%
+      ),
+      linear-gradient(
+        100deg,
+        rgba(248, 245, 239, 0.95) 0%,
+        rgba(248, 245, 239, 0.65) 50%,
+        rgba(248, 245, 239, 0.00) 80%
+      ),
+      radial-gradient(
+        ellipse 80% 35% at 0% 100%,
+        rgba(248, 245, 239, 0.90) 0%,
+        rgba(248, 245, 239, 0.00) 100%
+      );
+  }
+
+  .cl-heading__navy {
+    font-size: clamp(32px, 9.5vw, 48px);
+  }
+
+  .cl-heading__copper {
+    font-size: clamp(28px, 8.5vw, 44px);
+  }
+
+  .cl-btn-primary {
+    height: 48px;
+    padding: 0 22px;
+    font-size: 14.5px;
+  }
+
+  .cl-trust-inline {
+    gap: 10px;
+  }
+
+  .cl-trust-divider {
+    height: 28px;
+  }
+
+  /* Badge: stack or compress on small screens */
+  .cl-service-badge {
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    border-radius: 20px;
+    padding: 10px 10px;
+    justify-content: space-around;
+  }
+
+  .cl-badge-item {
+    padding: 2px 6px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cl-badge-item:first-child,
+  .cl-badge-item:last-child {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .cl-badge-text strong {
+    font-size: 10.5px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .cl-badge-sep {
     height: 28px;
   }
 }
 
+/* ─────────────────────────────────────────────
+   REDUCED MOTION
+───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .hero-statement-card,
-  .hero-trust-badge,
-  .hero-brand-typography-wrapper,
-  .circular-text-svg,
-  .hero-circular-cta-btn {
+  .cl-eyebrow,
+  .cl-heading,
+  .cl-description,
+  .cl-cta-row,
+  .cl-service-badge,
+  .cl-btn-primary,
+  .cl-btn-cta {
+    transition-duration: 0.01s !important;
     animation: none !important;
-    transition: none !important;
   }
 }

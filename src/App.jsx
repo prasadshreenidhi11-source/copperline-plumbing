@@ -1,6 +1,7 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import Preloader from './Preloader.jsx'
 import HeroSection from './HeroSection.jsx'
+import WhyCopperline from './WhyCopperline.jsx'
 import { Areas, Commercial, Faq, Flow, Footer, HomeCheck, PriceBook, WhyUs } from './Sections.jsx'
 import { House, HotWater, Services, Spot, Tape } from './Extras.jsx'
 import { useRevealOnScroll } from './hooks.js'
@@ -43,8 +44,6 @@ function CountUp({ to, suffix, run }) {
 
 export default function App() {
   const [ready, setReady] = useState(false)
-  const [stuck, setStuck] = useState(false)
-  const bar = useRef(null)
   useRevealOnScroll()
 
   // no scrolling under the preloader
@@ -55,53 +54,16 @@ export default function App() {
     }
   }, [ready])
 
-  useEffect(() => {
-    const on = () => {
-      setStuck(window.scrollY > 8)
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      bar.current?.style.setProperty('--scroll', max > 0 ? (window.scrollY / max).toFixed(4) : 0)
-    }
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
-
   return (
     <>
       <Preloader onDone={() => setReady(true)} />
 
       <div className={`page ${ready ? 'is-ready' : ''}`}>
-        <div className={`nav-bar ${stuck ? 'is-stuck' : ''}`} ref={bar}>
-          <span className="nav-progress" aria-hidden="true" />
-          <header className="nav wrap">
-            <a className="logo" href="#top" aria-label="Copperline home">
-              copperline
-            </a>
-            <nav className="nav-links" aria-label="Main">
-              <a href="#price">Pricing</a>
-              <a href="#how">How it works</a>
-              <a href="#diagnose">Diagnose</a>
-              <a href="#hot-water">Hot water</a>
-              <a href="#commercial">Commercial</a>
-              <a href="#areas">Areas</a>
-              <a href="#faq">FAQ</a>
-            </nav>
-            <div className="nav-actions">
-              <a className="nav-phone" href="tel:0000000000">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M6.500 3.500h3l1.500 4-2 1.500a12 12 0 006 6l1.500-2 4 1.500v3a2 2 0 01-2 2A16 16 0 014.500 5.500a2 2 0 012-2z" />
-                </svg>
-                0000 000 000
-              </a>
-              <a className="btn btn-yellow btn-sm" href="#price">
-                Get my price <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </header>
-        </div>
-
-        {/* REDESIGNED LUXURY HERO SECTION */}
+        {/* REDESIGNED COPPERLINE HERO SECTION — header is embedded inside */}
         <HeroSection isReady={ready} />
+
+        {/* ── SECOND SECTION: WHY COPPERLINE (video background) ── */}
+        <WhyCopperline />
 
         <Services />
 
