@@ -1,549 +1,654 @@
 ﻿/* ==========================================================================
-   LUXURY HERO — FULL BG VIDEO + BATHTUB EMERGENCE
+   PREMIUM CINEMATIC HERO — DANIEL FLEXFLOW
+   Reference 1: Hero Border Radius & Overall Layout Structure
+   Reference 2: Brand Typography Colour & Curved Bottom Divider / Yellow CTA
    ========================================================================== */
 
-.luxury-hero {
+.premium-hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin-top: -79px;
+  width: calc(100% - 32px); /* Creates margin for rounded card feel matching Reference 1 */
+  max-width: 1720px;
+  margin: 12px auto 0 auto;
+  min-height: calc(100vh - 24px);
+  min-height: calc(100svh - 24px);
+  padding-top: 100px;
+  padding-bottom: 70px;
   display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding-top: 86px;
-  padding-bottom: 36px;
-  font-family: 'Outfit', 'Inter Tight', system-ui, -apple-system, sans-serif;
-  color: #172b38;
+  flex-direction: column;
+  justify-content: space-between;
+  /*
+    NOTE: overflow is visible on the outer container so the circular CTA
+    and curved divider can hang into the next section naturally without being sliced.
+  */
+  overflow: visible;
+  border-radius: 36px;
+  background: #0d1217;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+  box-shadow: 0 30px 80px -20px rgba(10, 15, 25, 0.45);
 }
 
 /* --------------------------------------------------------------------------
-   HERO BACKGROUND VIDEO
+   1. FULL-SCREEN CINEMATIC VIDEO BACKGROUND (CLIPPED CLEANLY HERE)
    -------------------------------------------------------------------------- */
-.hero-video-bg-container {
+.hero-video-wrapper {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
   pointer-events: none;
-  overflow: hidden;
+  overflow: hidden; /* Clips background video and dark overlay to all 4 corners */
+  border-radius: 36px;
 }
 
-.hero-bg-video {
+.hero-video-el {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 35%; /* Optimized to keep plumber & plumbing action prominent */
   user-select: none;
+  border-radius: 36px;
 }
 
-/* Gradient overlay — left-heavy for readability, transparent on right */
-.hero-video-overlay {
+/* Subtle cinematic dark gradient overlay */
+.hero-cinematic-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(228, 243, 248, 0.90) 0%,
-    rgba(214, 234, 242, 0.75) 30%,
-    rgba(214, 234, 242, 0.30) 55%,
-    rgba(196, 222, 234, 0.05) 100%
+  border-radius: 36px;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(14, 18, 24, 0.22) 0%,
+    rgba(10, 14, 19, 0.48) 60%,
+    rgba(8, 11, 15, 0.68) 100%
+  ),
+  linear-gradient(
+    180deg,
+    rgba(8, 12, 16, 0.40) 0%,
+    rgba(10, 14, 20, 0.15) 25%,
+    rgba(10, 14, 20, 0.30) 65%,
+    rgba(8, 12, 16, 0.82) 100%
   );
   pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
-   TWO-COLUMN LAYOUT
+   2. HERO CONTENT CONTAINER & HIERARCHY
    -------------------------------------------------------------------------- */
-.luxury-hero-container {
+.hero-content-container {
   position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 48px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
   width: 100%;
-  padding-top: 14px;
+  box-sizing: border-box;
+  padding-bottom: 24px;
 }
 
 /* --------------------------------------------------------------------------
-   LEFT COLUMN
+   3. REFINED SUPPORTING STATEMENT & DESCRIPTION (Headline & Copy)
    -------------------------------------------------------------------------- */
-.luxury-hero-copy {
+.hero-top-statement-bar {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  padding-top: clamp(8px, 2.5vh, 28px);
+}
+
+.hero-statement-card {
+  max-width: 460px;
+  text-align: right;
+  animation: heroFadeSlideDown 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-lead-quote {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(17px, 1.45vw, 22px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+}
+
+.hero-sub-description {
+  margin: 12px 0 0 auto;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(13px, 0.96vw, 14.5px);
+  font-weight: 400;
+  line-height: 1.62;
+  color: rgba(242, 240, 236, 0.88);
+  max-width: 410px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   4. LOWER STAGE: CUSTOMER TRUST + SPLIT DANIEL FLEXFLOW TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+.hero-bottom-stage {
   display: flex;
   flex-direction: column;
-  z-index: 5;
-  padding-right: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 30px;
 }
 
-.luxury-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  width: fit-content;
-  padding: 6px 16px 6px 12px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.78);
-  border: 1px solid rgba(255,255,255,0.92);
-  box-shadow: 0 4px 18px -4px rgba(23,43,56,0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  margin-bottom: 24px;
-}
-
-.eyebrow-drop {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #c98b2c;
-  filter: drop-shadow(0 2px 4px rgba(201,139,44,0.25));
-}
-
-.eyebrow-text {
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #2b3d4f;
-}
-
-.luxury-hero-heading {
-  margin: 0;
-  font-size: clamp(42px, 4.4vw, 76px);
-  line-height: 1.05;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  color: #162a38;
-}
-
-.luxury-serif-highlight {
-  display: inline-block;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.05em;
-  letter-spacing: -0.01em;
-  background: linear-gradient(110deg, #a76e1f 0%, #c88d30 45%, #8c5b16 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.12em;
-}
-
-.luxury-hero-desc {
-  margin: 22px 0 0;
-  max-width: 480px;
-  font-size: clamp(15px, 1.15vw, 17px);
-  line-height: 1.55;
-  font-weight: 400;
-  color: #3b5363;
-}
-
-/* CTAs */
-.luxury-cta-group {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-top: 32px;
-  flex-wrap: wrap;
-}
-
-.luxury-btn-primary {
+/* Customer Trust Element */
+.hero-trust-badge {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  height: 52px;
-  padding: 0 10px 0 24px;
+  margin-bottom: clamp(12px, 2.2vh, 22px);
+  width: fit-content;
+  padding: 6px 14px 6px 8px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #d8a04c 0%, #c48931 50%, #b27622 100%);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  box-shadow: 0 12px 28px -8px rgba(184,126,42,0.45),
-              0 2px 4px rgba(255,255,255,0.4) inset;
-  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1),
-              box-shadow 0.35s ease;
-  cursor: pointer;
-}
-.luxury-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 34px -8px rgba(184,126,42,0.6),
-              0 2px 4px rgba(255,255,255,0.4) inset;
+  background: rgba(18, 24, 32, 0.50);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+  animation: heroFadeSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
-.btn-icon-circle {
-  display: inline-flex;
+.trust-avatars {
+  display: flex;
   align-items: center;
-  justify-content: center;
+}
+
+.avatar-circle {
+  display: grid;
+  place-items: center;
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #111e29;
-  color: #fff;
-  flex-shrink: 0;
-  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
-}
-.luxury-btn-primary:hover .btn-icon-circle { transform: translateX(3px); }
-
-.luxury-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 12px;
-  color: #213545;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  transition: color 0.25s ease;
-  cursor: pointer;
-}
-.btn-play-circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.85);
-  border: 1px solid rgba(255,255,255,0.95);
-  color: #172b38;
-  box-shadow: 0 6px 16px -4px rgba(23,43,56,0.12);
-  flex-shrink: 0;
-  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1),
-              background 0.25s ease;
-}
-.luxury-btn-secondary:hover .btn-play-circle { transform: scale(1.08); background: #fff; }
-.luxury-btn-secondary:hover { color: #0b1720; }
-.btn-secondary-label { white-space: nowrap; }
-
-/* --------------------------------------------------------------------------
-   SERVICE CARDS
-   -------------------------------------------------------------------------- */
-.hero-services-nav { margin-top: 42px; width: 100%; }
-
-.services-nav-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  min-height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  margin-left: -10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
 }
 
-.services-nav-caption {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  color: #526f82;
+.avatar-circle:first-child {
+  margin-left: 0;
 }
 
-.services-nav-active-pill {
-  font-size: 12px;
-  font-weight: 600;
-  color: #a76e1f;
-  background: rgba(255,255,255,0.92);
-  padding: 3px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(200,141,48,0.35);
-  box-shadow: 0 4px 12px -2px rgba(23,43,56,0.08);
-  animation: fadeInPill 0.3s ease;
+.av-1 {
+  background: linear-gradient(135deg, #3b5066, #212c38);
 }
 
-@keyframes fadeInPill {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
+.av-2 {
+  background: linear-gradient(135deg, #c8923a, #99681f);
 }
 
-.hero-services-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+.av-3 {
+  background: linear-gradient(135deg, #445952, #293833);
 }
 
-.service-card-item {
-  position: relative;
+.trust-details {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 16px 14px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.72);
-  border: 1px solid rgba(255,255,255,0.9);
-  box-shadow: 0 8px 20px -8px rgba(23,43,56,0.06);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.22,1,0.36,1);
-  overflow: hidden;
-}
-.service-card-item:hover,
-.service-card-item.is-active {
-  background: rgba(255,255,255,0.96);
-  border-color: rgba(200,141,48,0.5);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 30px -10px rgba(23,43,56,0.12),
-              0 0 0 1px rgba(200,141,48,0.25);
 }
 
-.service-icon-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(230,244,248,0.9);
-  color: #2b4556;
-  transition: all 0.3s ease;
-}
-.service-card-item:hover .service-icon-box,
-.service-card-item.is-active .service-icon-box {
-  background: linear-gradient(135deg, #d8a04c, #b27622);
-  color: #fff;
-  transform: scale(1.05);
-}
-
-.service-text-box { display: flex; flex-direction: column; gap: 3px; width: 100%; }
-
-.service-name {
-  font-size: 13.5px;
-  font-weight: 600;
+.trust-count {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  color: #172b38;
-}
-.service-subtext {
-  font-size: 11.5px;
-  font-weight: 400;
-  line-height: 1.35;
-  color: #587385;
+  color: #ffffff;
+  line-height: 1.15;
 }
 
-.service-active-indicator {
+.trust-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   5. SPLIT BRAND TYPOGRAPHY — DANIEL (Left) and FLEXFLOW (Right)
+      Matches the user's reference image exactly:
+      - Extra tall, bold, condensed uppercase display typography
+      - Pure white top, subtle warm ivory mid-tone, translucent glassy bottom reflection
+   -------------------------------------------------------------------------- */
+.hero-brand-typography-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  line-height: 0.82;
+  animation: heroTypographyReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+.hero-brand-name {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  font-family: 'Bebas Neue', 'Anton', sans-serif;
+  font-size: clamp(52px, 10.8vw, 172px);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: clamp(1px, 0.22vw, 5px);
+  line-height: 0.80;
+  user-select: none;
+}
+
+.brand-word {
+  display: inline-block;
+  white-space: nowrap;
+  
+  /*
+    Matches reference image (DUNNY DIVER):
+    1. Solid, bright crisp white across the top (~40%).
+    2. Warm off-white/ivory transition in the middle.
+    3. Smooth translucent fade towards the bottom (rgba(255, 255, 255, 0.25))
+       creating that signature luxury mirrored / etched glass reflection over the counter & video.
+  */
+  color: #FFFFFF;
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #FFFFFF 38%,
+    rgba(255, 255, 255, 0.92) 55%,
+    rgba(245, 240, 235, 0.60) 78%,
+    rgba(235, 230, 225, 0.24) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
+}
+
+.brand-word-left {
+  text-align: left;
+  flex: 0 0 auto;
+}
+
+.brand-word-right {
+  text-align: right;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   6. UNIQUE CURVED SECTION DIVIDER (Reference 2)
+      Full width across bottom, smoothly integrating into all 4 corners
+   -------------------------------------------------------------------------- */
+.hero-curved-divider-container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  width: 100%;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+}
+
+.hero-curved-svg {
   position: absolute;
   bottom: 0;
   left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #d8a04c, #c88d30);
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease;
-}
-.service-card-item.is-active .service-active-indicator,
-.service-card-item:hover .service-active-indicator {
-  opacity: 1;
-  transform: scaleX(1);
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* --------------------------------------------------------------------------
-   RIGHT COLUMN: STAGE
+   7. CENTRAL CIRCULAR BOOKING CTA (Reference 2 — FULLY VISIBLE & ELEVATED)
    -------------------------------------------------------------------------- */
-.luxury-hero-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 420px;
-  pointer-events: none;
-}
-
-/* ==========================================================================
-   BATHTUB SCENE — THE CORE INTERACTION
-   ==========================================================================
-
-   Layout (bottom → top, z-index order):
-     z1  .tub-video-layer   videos stacked here, clipped so only the top portion
-                            is ever visible (the part that rises above the tub rim)
-     z10 .tub-front-img     the bathtub PNG overlaid on top — this is what creates
-                            the "emerging from inside the tub" illusion
-     z15 .tub-steam         decorative steam puffs above the rim
-
-   KEY GEOMETRY:
-     The tub-front.png shows a bathtub from front-on.
-     The tub body covers the lower ~55% of the image.
-     We want the video to appear to rise out of the top of the tub's inner basin.
-
-     .tub-video-layer is positioned so its BOTTOM aligns with the tub rim.
-     clip-path starts fully closed (inset 100% 0 0 0) = totally hidden.
-     On hover it opens to (inset 0 0 50% 0) = reveals the top half of the video,
-     while the tub body covers everything below the rim.
-   ========================================================================== */
-
-.tub-scene {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  /* pointer-events on so videos don't block nothing */
+.hero-central-booking-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: -40px; /* Perfectly centered across the curved arch */
+  transform: translateX(-50%);
+  z-index: 30; /* Elevated outside the divider so nothing clips it */
   pointer-events: auto;
 }
 
-/* ── VIDEO LAYER ──────────────────────────────────────────────────────────── */
-.tub-video-layer {
-  /*
-    Position it so the BOTTOM edge of this container sits at ~55% from the top
-    of .tub-scene (= approximately the tub rim line in the PNG).
-    The layer is taller than the tub image so the video content rises ABOVE the rim.
-  */
-  position: absolute;
-  left: 10%;          /* horizontal inset to match the tub's inner cavity */
-  right: 10%;
-  /* bottom of this layer = tub rim = ~52% from top of tub-scene */
-  bottom: 52%;
-  /* height: how far the video rises above the rim */
-  height: 70%;
-  z-index: 1;
-  overflow: hidden;
-
-  /* START STATE: fully clipped — video hidden inside tub */
-  clip-path: inset(100% 0% 0% 0%);
-  transition: clip-path 0.70s cubic-bezier(0.16, 1, 0.30, 1);
+.hero-circular-cta-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #f5cf8e;
+  background: radial-gradient(circle at 35% 35%, #fae2b4 0%, #eebd66 65%, #dfa547 100%);
+  color: #141a24;
+  text-decoration: none;
+  box-shadow: 0 16px 36px -8px rgba(184, 126, 42, 0.5),
+              0 0 0 5px rgba(248, 244, 236, 0.75),
+              inset 0 2px 4px rgba(255, 255, 255, 0.7);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
 }
 
-/* ACTIVE STATE: reveal from bottom → full height (video rises from tub) */
-.tub-video-layer.tub-video-active {
-  clip-path: inset(0% 0% 0% 0%);
+.hero-circular-cta-btn:hover {
+  transform: scale(1.06) translateY(-4px);
+  box-shadow: 0 24px 44px -8px rgba(184, 126, 42, 0.7),
+              0 0 0 6px rgba(248, 244, 236, 0.95),
+              inset 0 2px 5px rgba(255, 255, 255, 0.85);
 }
 
-/* Individual service videos — stacked absolutely inside the layer */
-.tub-service-video {
+.circular-text-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  /*
-    TRANSPARENCY NOTE:
-    All service videos are H.264/avc1 — they have NO alpha channel.
-    Any checkerboard pattern is baked into the video frames, not actual
-    transparent pixels. CSS cannot remove baked-in backgrounds.
-
-    mix-blend-mode: multiply blends the light/white areas of the video with
-    the background behind it, making light regions semi-transparent and
-    keeping darker content visible. This gives the best compositing result
-    without re-encoding the video.
-  */
-  mix-blend-mode: multiply;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  display: block;
-}
-
-.tub-service-video.vid-visible {
-  opacity: 1;
-}
-
-/* ── BATHTUB FRONT IMAGE ─────────────────────────────────────────────────── */
-/*
-  Sits ON TOP of the video layer.
-  The tub body covers the lower portion of the video, creating the illusion
-  that the video content is physically inside the tub.
-*/
-.tub-front-img {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  display: block;
+  animation: rotateCircleText 22s linear infinite;
   pointer-events: none;
-  user-select: none;
-  /* Slight drop-shadow for depth */
-  filter: drop-shadow(0 24px 48px rgba(10, 25, 40, 0.28));
 }
 
-/* ── STEAM ───────────────────────────────────────────────────────────────── */
-/*
-  Steam puffs appear just above the tub rim when a service is active.
-  Positioned relative to .tub-scene.
-  The rim is at ~52% from top → bottom: 52% positions steam just above it.
-*/
-.tub-steam {
-  position: absolute;
-  /* Just above the tub rim */
-  bottom: 54%;
-  left: 15%;
-  right: 15%;
-  height: 60px;
-  z-index: 15;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.5s ease 0.2s;
+.hero-circular-cta-btn:hover .circular-text-svg {
+  animation-duration: 12s;
 }
 
-.tub-steam.steam-on {
-  opacity: 1;
+.curved-text-top,
+.curved-text-bottom {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  fill: #1a1e28;
+  text-transform: uppercase;
 }
 
-.steam-p {
-  position: absolute;
-  bottom: 0;
+.cta-diagonal-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
-  filter: blur(5px);
-  animation: steamRise 2.6s ease-in-out infinite;
+  background: rgba(20, 26, 36, 0.08);
+  color: #141a24;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.35s ease;
 }
 
-.s1 { left: 18%; width: 18px; height: 18px; animation-delay: 0s;    }
-.s2 { left: 36%; width: 24px; height: 24px; animation-delay: 0.55s; }
-.s3 { left: 55%; width: 16px; height: 16px; animation-delay: 1.1s;  }
-.s4 { left: 72%; width: 20px; height: 20px; animation-delay: 1.65s; }
-
-@keyframes steamRise {
-  0%   { transform: translateY(0)   scale(1);    opacity: 0.7; }
-  55%  { transform: translateY(-28px) scale(1.5); opacity: 0.3; }
-  100% { transform: translateY(-52px) scale(0.5); opacity: 0;   }
+.hero-circular-cta-btn:hover .cta-diagonal-arrow {
+  transform: translate(2px, -2px);
+  background: rgba(20, 26, 36, 0.14);
 }
 
 /* --------------------------------------------------------------------------
-   RESPONSIVE
+   8. ENTRANCE ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes heroFadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroTypographyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rotateCircleText {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. HEADER TYPOGRAPHY & ICONS — PREMIUM DARK BLUE (#183B56)
+   -------------------------------------------------------------------------- */
+.nav-bar {
+  background: transparent;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Prominent, larger copperline logo in dark blue */
+.nav-bar .logo {
+  color: #183B56;
+  text-shadow: none;
+  font-size: clamp(26px, 2.2vw, 32px); /* Made noticeably bigger & more prominent */
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* Navigation links in dark blue */
+.nav-bar .nav-links a {
+  color: #183B56;
+  text-shadow: none;
+  font-weight: 500;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-bar .nav-links a:hover {
+  color: #0f273d;
+  opacity: 0.85;
+}
+
+/* Phone number and phone icon in dark blue */
+.nav-bar .nav-phone {
+  color: #183B56;
+  text-shadow: none;
+  font-weight: 600;
+}
+
+.nav-bar .nav-phone svg {
+  stroke: #183B56;
+}
+
+/* Stuck / Scrolled state maintains consistent dark blue navigation */
+.nav-bar.is-stuck {
+  background: rgba(250, 246, 239, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 20px -5px rgba(20, 26, 40, 0.15);
+}
+
+.nav-bar.is-stuck .logo {
+  color: #183B56;
+  font-size: clamp(26px, 2.2vw, 32px);
+}
+
+.nav-bar.is-stuck .nav-links a {
+  color: #183B56;
+}
+
+.nav-bar.is-stuck .nav-links a:hover {
+  color: #0f273d;
+}
+
+.nav-bar.is-stuck .nav-phone {
+  color: #183B56;
+}
+
+.nav-bar.is-stuck .nav-phone svg {
+  stroke: #183B56;
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE DESIGN (Desktop, Laptop, Tablet, Mobile)
    -------------------------------------------------------------------------- */
 @media (max-width: 1200px) {
-  .luxury-hero-heading { font-size: clamp(38px, 4.2vw, 64px); }
-  .hero-services-grid  { grid-template-columns: repeat(2, 1fr); }
-  .tub-scene           { max-width: 420px; }
-}
-
-@media (max-width: 960px) {
-  .luxury-hero {
-    min-height: auto;
-    padding-top: 110px;
-    padding-bottom: 50px;
-  }
-  .luxury-hero-container {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .luxury-hero-copy { padding-right: 0; }
-  .luxury-hero-heading { font-size: clamp(36px, 8.5vw, 56px); }
-  .luxury-hero-stage { min-height: 280px; }
-  .tub-scene { max-width: 360px; }
-
-  .hero-video-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(228, 243, 248, 0.92) 0%,
-      rgba(214, 234, 242, 0.80) 45%,
-      rgba(214, 234, 242, 0.45) 100%
-    );
+  .hero-brand-name {
+    font-size: clamp(54px, 12vw, 160px);
   }
 }
 
-@media (max-width: 640px) {
-  .hero-services-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1080px) {
+  .premium-hero {
+    width: calc(100% - 24px);
+    border-radius: 28px;
+  }
+  .hero-video-wrapper,
+  .hero-video-el,
+  .hero-cinematic-overlay {
+    border-radius: 28px;
+  }
+  .hero-curved-divider-container {
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+  }
+  .hero-top-statement-bar {
+    justify-content: flex-end;
+  }
+  .hero-statement-card {
+    max-width: 390px;
+  }
+  .hero-brand-name {
+    font-size: clamp(46px, 10.5vw, 125px);
+  }
+}
+
+@media (max-width: 768px) {
+  .premium-hero {
+    width: calc(100% - 16px);
+    min-height: 94vh;
+    padding-top: 86px;
+    padding-bottom: 60px;
+    border-radius: 24px;
+    margin-top: 8px;
+  }
+  .hero-video-wrapper,
+  .hero-video-el,
+  .hero-cinematic-overlay {
+    border-radius: 24px;
+  }
+  .hero-curved-divider-container {
+    height: 75px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+  }
+  .hero-top-statement-bar {
+    justify-content: flex-start;
+    padding-top: 16px;
+  }
+  .hero-statement-card {
+    text-align: left;
+    max-width: 100%;
+  }
+  .hero-sub-description {
+    margin: 8px 0 0 0;
+  }
+  .hero-bottom-stage {
+    padding-top: 24px;
+  }
+  .hero-brand-name {
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: clamp(38px, 9.5vw, 76px);
+    letter-spacing: 1.5px;
+    line-height: 0.95;
+  }
+  .hero-central-booking-anchor {
+    bottom: -32px;
+  }
+  .hero-circular-cta-btn {
+    width: 104px;
+    height: 104px;
+  }
+  .cta-diagonal-arrow {
+    width: 34px;
+    height: 34px;
+  }
+  .curved-text-top,
+  .curved-text-bottom {
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-width: 520px) {
+  .premium-hero {
+    width: calc(100% - 12px);
+    border-radius: 20px;
+  }
+  .hero-video-wrapper,
+  .hero-video-el,
+  .hero-cinematic-overlay {
+    border-radius: 20px;
+  }
+  .hero-curved-divider-container {
+    height: 65px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+  .hero-trust-badge {
     gap: 10px;
+    padding: 4px 10px 4px 6px;
   }
-  .service-card-item { padding: 12px; }
-  .luxury-cta-group  { flex-direction: column; align-items: stretch; gap: 14px; }
-  .luxury-btn-primary  { justify-content: center; }
-  .luxury-btn-secondary { justify-content: center; }
-  .tub-scene { max-width: 300px; }
+  .avatar-circle {
+    width: 28px;
+    height: 28px;
+  }
+  .trust-count {
+    font-size: 13.5px;
+  }
+  .trust-label {
+    font-size: 10px;
+  }
+  .hero-brand-name {
+    font-size: clamp(32px, 9vw, 50px);
+  }
+  .hero-central-booking-anchor {
+    bottom: -28px;
+  }
+  .hero-circular-cta-btn {
+    width: 90px;
+    height: 90px;
+  }
+  .curved-text-top,
+  .curved-text-bottom {
+    font-size: 7.5px;
+  }
+  .cta-diagonal-arrow {
+    width: 28px;
+    height: 28px;
+  }
 }
 
-@media (max-width: 400px) {
-  .hero-services-grid { grid-template-columns: 1fr; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-statement-card,
+  .hero-trust-badge,
+  .hero-brand-typography-wrapper,
+  .circular-text-svg,
+  .hero-circular-cta-btn {
+    animation: none !important;
+    transition: none !important;
+  }
 }

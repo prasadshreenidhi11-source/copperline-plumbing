@@ -1,250 +1,145 @@
-﻿import React, { useState, useRef, useEffect, useCallback } from 'react'
+﻿import React, { useRef, useEffect } from 'react'
 import './HeroSection.css'
 
-const SERVICES = [
-  {
-    id: 'tap-repair',
-    name: 'Tap Repair',
-    desc: 'Precision fixture fixes & leaks',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2v4M12 6c-3 0-5 2-5 5v3h10v-3c0-3-2-5-5-5zM6 14h12v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-3z" />
-        <path d="M12 18v3" />
-      </svg>
-    ),
-    video: '/videos/tap-repair.mp4',
-  },
-  {
-    id: 'drainage',
-    name: 'Drainage Solutions',
-    desc: 'Blockages, CCTV & jetting',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 3v18M3 12h18" />
-        <path d="m4.93 4.93 14.14 14.14M19.07 4.93 4.93 19.07" strokeOpacity="0.4" />
-      </svg>
-    ),
-    video: '/videos/drainage.mp4',
-  },
-  {
-    id: 'general',
-    name: 'General Plumbing',
-    desc: 'Repipes, toilets & maintenance',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-      </svg>
-    ),
-    video: '/videos/general.mp4',
-  },
-  {
-    id: 'hot-water',
-    name: 'Hot Water Systems',
-    desc: 'Heat pumps, solar & gas units',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2v8M4.93 10.93a10 10 0 1 0 14.14 0" />
-        <path d="M12 12c-1.5 1.5-2 3-1 4.5 1 1.5 2 1.5 2 3" strokeWidth="1.5" />
-      </svg>
-    ),
-    video: '/videos/hot-water.mp4',
-  }
-]
-
 export default function HeroSection({ isReady }) {
-  const [activeService, setActiveService] = useState(null)
-  const videoRefs = useRef({})
-  const heroBgVideoRef = useRef(null)
-  const leaveTimer = useRef(null)
+  const videoRef = useRef(null)
 
-  // Hero background video
   useEffect(() => {
-    if (heroBgVideoRef.current) {
-      heroBgVideoRef.current.play().catch(() => {})
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {})
     }
   }, [])
 
-  // Play / pause service videos on active change
-  useEffect(() => {
-    SERVICES.forEach(({ id }) => {
-      const v = videoRefs.current[id]
-      if (!v) return
-      if (id === activeService) {
-        v.currentTime = 0
-        v.play().catch(() => {})
-      } else {
-        v.pause()
-        v.currentTime = 0
-      }
-    })
-  }, [activeService])
-
-  const handleEnter = useCallback((id) => {
-    clearTimeout(leaveTimer.current)
-    setActiveService(id)
-  }, [])
-
-  const handleLeave = useCallback(() => {
-    leaveTimer.current = setTimeout(() => setActiveService(null), 80)
-  }, [])
-
-  const handleClick = useCallback((id) => {
-    clearTimeout(leaveTimer.current)
-    setActiveService(prev => (prev === id ? null : id))
-  }, [])
-
-  useEffect(() => () => clearTimeout(leaveTimer.current), [])
-
-  const currentService = SERVICES.find(s => s.id === activeService)
-  const isActive = !!activeService
-
   return (
-    <section className={`luxury-hero ${isReady ? 'is-ready' : ''}`}>
-
-      {/* ── FULL BACKGROUND VIDEO ── */}
-      <div className="hero-video-bg-container" aria-hidden="true">
+    <section className={`premium-hero ${isReady ? 'is-ready' : ''}`} id="top">
+      {/* ── 1. FULL-SCREEN CINEMATIC VIDEO BACKGROUND WITH PREMIUM BORDER RADIUS ── */}
+      <div className="hero-video-wrapper" aria-hidden="true">
         <video
-          ref={heroBgVideoRef}
+          ref={videoRef}
           src="/videos/hero.mp4"
           autoPlay
           muted
           loop
           playsInline
-          className="hero-bg-video"
+          className="hero-video-el"
         />
-        <div className="hero-video-overlay" />
+        {/* Subtle cinematic dark gradient overlay to ensure contrast and readability */}
+        <div className="hero-cinematic-overlay" />
       </div>
 
-      <div className="wrap luxury-hero-container">
-
-        {/* ── LEFT COLUMN ── */}
-        <div className="luxury-hero-copy">
-
-          <div className="luxury-eyebrow">
-            <span className="eyebrow-drop" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-              </svg>
-            </span>
-            <span className="eyebrow-text">Our Services</span>
-          </div>
-
-          <h1 className="luxury-hero-heading">
-            Expert Plumbing
-            <br />
-            Solutions for
-            <br />
-            <em className="luxury-serif-highlight">Every Need.</em>
-          </h1>
-
-          <p className="luxury-hero-desc">
-            From quick fixes to complete installations, we've got you covered with upfront pricing and master craftsmanship.
-          </p>
-
-          <div className="luxury-cta-group">
-            <a className="luxury-btn-primary" href="#price">
-              <span>Explore Services</span>
-              <span className="btn-icon-circle" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </span>
-            </a>
-
-            <a className="luxury-btn-secondary" href="#commercial">
-              <span className="btn-play-circle" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </span>
-              <span className="btn-secondary-label">Watch Our Work</span>
-            </a>
-          </div>
-
-          {/* Service Cards */}
-          <div className="hero-services-nav">
-            <div className="services-nav-header">
-              <span className="services-nav-caption">Hover or tap a service to inspect:</span>
-              {activeService && (
-                <span className="services-nav-active-pill">{currentService?.name}</span>
-              )}
-            </div>
-
-            <div className="hero-services-grid" role="tablist">
-              {SERVICES.map((srv) => {
-                const isSrvActive = activeService === srv.id
-                return (
-                  <button
-                    key={srv.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSrvActive}
-                    className={`service-card-item ${isSrvActive ? 'is-active' : ''}`}
-                    onMouseEnter={() => handleEnter(srv.id)}
-                    onMouseLeave={handleLeave}
-                    onClick={() => handleClick(srv.id)}
-                    onFocus={() => handleEnter(srv.id)}
-                    onBlur={handleLeave}
-                  >
-                    <div className="service-icon-box">{srv.icon}</div>
-                    <div className="service-text-box">
-                      <strong className="service-name">{srv.name}</strong>
-                      <span className="service-subtext">{srv.desc}</span>
-                    </div>
-                    <span className="service-active-indicator" aria-hidden="true" />
-                  </button>
-                )
-              })}
-            </div>
+      {/* ── 2. HERO FOREGROUND CONTENT ── */}
+      <div className="wrap hero-content-container">
+        {/* Top supporting statement (refined luxury copy, right-aligned) */}
+        <div className="hero-top-statement-bar">
+          <div className="hero-statement-card">
+            <h2 className="hero-lead-quote">
+              Precision in every detail. Comfort in every home.
+            </h2>
+            <p className="hero-sub-description">
+              From seamless installations to complex plumbing repairs, we deliver expertly crafted solutions that keep your home running effortlessly.
+            </p>
           </div>
         </div>
 
-        {/* ── RIGHT COLUMN: BATHTUB + EMERGING VIDEO ── */}
-        <div className="luxury-hero-stage">
-          {/*
-            STRUCTURE (bottom → top in z-index):
-              1. tub-scene wrapper (positions everything)
-              2. .tub-video-layer  — all 4 videos stacked, clipped so they sit inside the tub
-              3. .tub-front-image  — the bathtub PNG overlaid ON TOP to mask the lower portion
-              4. .tub-steam        — decorative steam above the rim
-          */}
-          <div className="tub-scene">
-
-            {/* VIDEO LAYER: emerges from tub interior */}
-            <div className={`tub-video-layer ${isActive ? 'tub-video-active' : ''}`}>
-              {SERVICES.map((srv) => (
-                <video
-                  key={srv.id}
-                  ref={el => (videoRefs.current[srv.id] = el)}
-                  src={srv.video}
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  className={`tub-service-video ${activeService === srv.id ? 'vid-visible' : ''}`}
-                />
-              ))}
+        {/* Lower Content: Customer Trust Element + Split Brand Typography */}
+        <div className="hero-bottom-stage">
+          {/* 3. Customer Trust Element */}
+          <div className="hero-trust-badge">
+            <div className="trust-avatars" aria-hidden="true">
+              <span className="avatar-circle av-1">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+              </span>
+              <span className="avatar-circle av-2">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+              </span>
+              <span className="avatar-circle av-3">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+              </span>
             </div>
-
-            {/* BATHTUB IMAGE — sits ON TOP, masks the lower portion of video */}
-            <img
-              src="/tub-front.png"
-              alt=""
-              aria-hidden="true"
-              className="tub-front-img"
-            />
-
-            {/* STEAM: visible when any service is active */}
-            <div className={`tub-steam ${isActive ? 'steam-on' : ''}`} aria-hidden="true">
-              <span className="steam-p s1" />
-              <span className="steam-p s2" />
-              <span className="steam-p s3" />
-              <span className="steam-p s4" />
+            <div className="trust-details">
+              <strong className="trust-count">120K+</strong>
+              <span className="trust-label">Trusted Customer Experiences</span>
             </div>
+          </div>
 
+          {/* 4. Split Brand Typography: DANIEL (Left) and FLEXFLOW (Right) */}
+          <div className="hero-brand-typography-wrapper">
+            <h1 className="hero-brand-name" aria-label="Daniel Flexflow">
+              <span className="brand-word brand-word-left">DANIEL</span>
+              <span className="brand-word brand-word-right">FLEXFLOW</span>
+            </h1>
           </div>
         </div>
+      </div>
+
+      {/* ── 5. UNIQUE CURVED SECTION DIVIDER (Preserved Reference 2) ── */}
+      <div className="hero-curved-divider-container" aria-hidden="true">
+        <svg
+          className="hero-curved-svg"
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M 0,120
+               L 0,68
+               C 320,68 530,68 600,68
+               C 645,68 670,12 720,12
+               C 770,12 795,68 840,68
+               C 910,68 1120,68 1440,68
+               L 1440,120
+               Z"
+            fill="#f8f4ec"
+          />
+        </svg>
+      </div>
+
+      {/* ── 6. CENTRAL CIRCULAR BOOKING CTA (Elevated outside divider to avoid overflow clipping) ── */}
+      <div className="hero-central-booking-anchor">
+        <a
+          href="#price"
+          className="hero-circular-cta-btn"
+          aria-label="Book Service Now - Get a Free Quote"
+        >
+          <svg
+            className="circular-text-svg"
+            viewBox="0 0 160 160"
+            aria-hidden="true"
+          >
+            <defs>
+              <path
+                id="circlePathTop"
+                d="M 24,80 A 56,56 0 1,1 136,80"
+              />
+              <path
+                id="circlePathBottom"
+                d="M 136,80 A 56,56 0 1,1 24,80"
+              />
+            </defs>
+            <text className="curved-text-top">
+              <textPath href="#circlePathTop" startOffset="50%" textAnchor="middle">
+                BOOK SERVICE NOW
+              </textPath>
+            </text>
+            <text className="curved-text-bottom">
+              <textPath href="#circlePathBottom" startOffset="50%" textAnchor="middle">
+                GET A FREE QUOTE
+              </textPath>
+            </text>
+          </svg>
+
+          <span className="cta-diagonal-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </span>
+        </a>
       </div>
     </section>
   )
