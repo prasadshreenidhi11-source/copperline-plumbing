@@ -85,16 +85,18 @@ export default function App() {
               <a href="#commercial">Commercial</a>
               <a href="#areas">Areas</a>
               <a href="#faq">FAQ</a>
+            </nav>
+            <div className="nav-actions">
               <a className="nav-phone" href="tel:0000000000">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M6.500 3.500h3l1.500 4-2 1.500a12 12 0 006 6l1.500-2 4 1.500v3a2 2 0 01-2 2A16 16 0 014.500 5.500a2 2 0 012-2z" />
                 </svg>
                 0000 000 000
               </a>
-            </nav>
-            <a className="btn btn-yellow btn-sm" href="#price">
-              Get my price <span aria-hidden="true">→</span>
-            </a>
+              <a className="btn btn-yellow btn-sm" href="#price">
+                Get my price <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </header>
         </div>
 

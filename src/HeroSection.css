@@ -6,11 +6,11 @@
 
 .premium-hero {
   position: relative;
-  width: calc(100% - 32px); /* Creates margin for rounded card feel matching Reference 1 */
-  max-width: 1720px;
-  margin: 12px auto 0 auto;
-  min-height: calc(100vh - 24px);
-  min-height: calc(100svh - 24px);
+  width: calc(100% - 16px); /* Reduced outer white gap while retaining subtle intentional margin matching reference */
+  max-width: 1880px;
+  margin: 6px auto 0 auto;
+  min-height: calc(100vh - 12px);
+  min-height: calc(100svh - 12px);
   padding-top: 100px;
   padding-bottom: 70px;
   display: flex;
@@ -52,25 +52,26 @@
   object-position: center 35%; /* Optimized to keep plumber & plumbing action prominent */
   user-select: none;
   border-radius: 36px;
+  filter: brightness(1.22) contrast(1.06) saturate(1.08); /* Brighter, clearer video showing plumber & kitchen details */
 }
 
-/* Subtle cinematic dark gradient overlay */
+/* Subtle cinematic dark gradient overlay - reduced opacity for brighter, clearer visuals */
 .hero-cinematic-overlay {
   position: absolute;
   inset: 0;
   border-radius: 36px;
   background: radial-gradient(
     circle at 50% 40%,
-    rgba(14, 18, 24, 0.22) 0%,
-    rgba(10, 14, 19, 0.48) 60%,
-    rgba(8, 11, 15, 0.68) 100%
+    rgba(14, 18, 24, 0.04) 0%,
+    rgba(10, 14, 19, 0.22) 60%,
+    rgba(8, 11, 15, 0.45) 100%
   ),
   linear-gradient(
     180deg,
-    rgba(8, 12, 16, 0.40) 0%,
-    rgba(10, 14, 20, 0.15) 25%,
-    rgba(10, 14, 20, 0.30) 65%,
-    rgba(8, 12, 16, 0.82) 100%
+    rgba(8, 12, 16, 0.28) 0%,
+    rgba(10, 14, 20, 0.05) 25%,
+    rgba(10, 14, 20, 0.16) 65%,
+    rgba(8, 12, 16, 0.68) 100%
   );
   pointer-events: none;
 }
@@ -101,7 +102,7 @@
 }
 
 .hero-statement-card {
-  max-width: 460px;
+  max-width: 520px;
   text-align: right;
   animation: heroFadeSlideDown 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -109,23 +110,23 @@
 .hero-lead-quote {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  font-size: clamp(17px, 1.45vw, 22px);
+  font-size: clamp(20px, 1.75vw, 27px);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   letter-spacing: -0.02em;
   color: #ffffff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
 }
 
 .hero-sub-description {
-  margin: 12px 0 0 auto;
+  margin: 14px 0 0 auto;
   font-family: 'Inter', sans-serif;
-  font-size: clamp(13px, 0.96vw, 14.5px);
+  font-size: clamp(14.5px, 1.1vw, 17px);
   font-weight: 400;
-  line-height: 1.62;
-  color: rgba(242, 240, 236, 0.88);
-  max-width: 410px;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+  line-height: 1.6;
+  color: rgba(246, 244, 240, 0.95);
+  max-width: 480px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
 }
 
 /* --------------------------------------------------------------------------
@@ -432,27 +433,58 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. HEADER TYPOGRAPHY & ICONS — PREMIUM DARK BLUE (#183B56)
+   9. HEADER TYPOGRAPHY & LAYOUT — WIDE, CENTERED NAV, FAR-RIGHT CTA
    -------------------------------------------------------------------------- */
 .nav-bar {
   background: transparent;
   transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+  width: 100%;
 }
 
-/* Prominent, larger copperline logo in dark blue */
+/* Extended width header container: wide, spacious, with comfortable inner padding */
+.nav-bar .nav.wrap {
+  max-width: 1880px;
+  width: calc(100% - 16px);
+  margin: 0 auto;
+  padding: 0 clamp(24px, 2.5vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 82px;
+  box-sizing: border-box;
+}
+
+/* LEFT: Logo */
 .nav-bar .logo {
   color: #183B56;
   text-shadow: none;
-  font-size: clamp(26px, 2.2vw, 32px); /* Made noticeably bigger & more prominent */
+  font-size: clamp(28px, 2.3vw, 34px);
   font-weight: 700;
   letter-spacing: -0.04em;
+  flex: 0 0 auto;
+  z-index: 2;
 }
 
-/* Navigation links in dark blue */
+/* CENTER: Navigation Links horizontally centered */
+.nav-bar .nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 1.8vw, 32px);
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+
 .nav-bar .nav-links a {
   color: #183B56;
   text-shadow: none;
+  font-size: clamp(15px, 1.05vw, 17px);
   font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   transition: color 0.25s ease, opacity 0.25s ease;
 }
 
@@ -461,15 +493,46 @@
   opacity: 0.85;
 }
 
-/* Phone number and phone icon in dark blue */
+/* RIGHT: Actions (Phone number + CTA button) */
+.nav-bar .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.5vw, 24px);
+  margin-left: auto;
+  flex: 0 0 auto;
+  z-index: 2;
+}
+
 .nav-bar .nav-phone {
   color: #183B56;
   text-shadow: none;
+  font-size: clamp(15px, 1.05vw, 17px);
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  transition: opacity 0.25s ease;
+}
+
+.nav-bar .nav-phone:hover {
+  opacity: 0.85;
 }
 
 .nav-bar .nav-phone svg {
   stroke: #183B56;
+  width: 19px;
+  height: 19px;
+}
+
+/* Right CTA Button sizing & typography */
+.nav-bar .btn-yellow {
+  font-size: clamp(14.5px, 1vw, 16px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  height: 44px;
+  padding: 0 22px;
 }
 
 /* Stuck / Scrolled state maintains consistent dark blue navigation */
@@ -482,7 +545,7 @@
 
 .nav-bar.is-stuck .logo {
   color: #183B56;
-  font-size: clamp(26px, 2.2vw, 32px);
+  font-size: clamp(28px, 2.3vw, 34px);
 }
 
 .nav-bar.is-stuck .nav-links a {
@@ -501,6 +564,35 @@
   stroke: #183B56;
 }
 
+@media (max-width: 1200px) {
+  .nav-bar .nav.wrap {
+    width: calc(100% - 14px);
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .nav-bar .nav-links {
+    display: none;
+  }
+  .nav-bar .nav.wrap {
+    width: calc(100% - 14px);
+    padding: 0 10px;
+    height: 74px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-bar .nav.wrap {
+    width: calc(100% - 10px);
+    padding: 0 8px;
+    height: 66px;
+  }
+  .nav-bar .nav-phone {
+    display: none;
+  }
+}
+
 /* --------------------------------------------------------------------------
    10. RESPONSIVE DESIGN (Desktop, Laptop, Tablet, Mobile)
    -------------------------------------------------------------------------- */
@@ -512,7 +604,8 @@
 
 @media (max-width: 1080px) {
   .premium-hero {
-    width: calc(100% - 24px);
+    width: calc(100% - 14px);
+    margin-top: 5px;
     border-radius: 28px;
   }
   .hero-video-wrapper,
@@ -528,7 +621,7 @@
     justify-content: flex-end;
   }
   .hero-statement-card {
-    max-width: 390px;
+    max-width: 440px;
   }
   .hero-brand-name {
     font-size: clamp(46px, 10.5vw, 125px);
@@ -537,12 +630,12 @@
 
 @media (max-width: 768px) {
   .premium-hero {
-    width: calc(100% - 16px);
+    width: calc(100% - 10px);
     min-height: 94vh;
     padding-top: 86px;
     padding-bottom: 60px;
     border-radius: 24px;
-    margin-top: 8px;
+    margin-top: 4px;
   }
   .hero-video-wrapper,
   .hero-video-el,
@@ -595,7 +688,8 @@
 
 @media (max-width: 520px) {
   .premium-hero {
-    width: calc(100% - 12px);
+    width: calc(100% - 8px);
+    margin-top: 3px;
     border-radius: 20px;
   }
   .hero-video-wrapper,
