@@ -57,13 +57,10 @@ export default function HeroSection({ isReady }) {
 
           {/* Desktop Nav */}
           <nav className="cl-nav" aria-label="Main navigation">
-            <a href="#price">Pricing</a>
-            <a href="#how">How it works</a>
-            <a href="#diagnose">Diagnose</a>
-            <a href="#hot-water">Hot water</a>
-            <a href="#commercial">Commercial</a>
-            <a href="#areas">Areas</a>
-            <a href="#faq">FAQ</a>
+            <a href="#why">Why us</a>
+            <a href="#services">Services</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
           </nav>
 
           {/* Right: phone + CTA */}
@@ -75,8 +72,8 @@ export default function HeroSection({ isReady }) {
               </svg>
               0000 000 000
             </a>
-            <a className="cl-btn-cta" href="#price">
-              Get my price <span aria-hidden="true">→</span>
+            <a className="cl-btn-cta" href="#contact">
+              Book a service <span aria-hidden="true">→</span>
             </a>
           </div>
 
@@ -94,15 +91,12 @@ export default function HeroSection({ isReady }) {
         {/* Mobile slide-down menu */}
         {menuOpen && (
           <nav className="hero-nav-mobile-menu" aria-label="Mobile navigation">
-            <a href="#price"    onClick={() => setMenuOpen(false)}>Pricing</a>
-            <a href="#how"      onClick={() => setMenuOpen(false)}>How it works</a>
-            <a href="#diagnose" onClick={() => setMenuOpen(false)}>Diagnose</a>
-            <a href="#hot-water" onClick={() => setMenuOpen(false)}>Hot water</a>
-            <a href="#commercial" onClick={() => setMenuOpen(false)}>Commercial</a>
-            <a href="#areas"    onClick={() => setMenuOpen(false)}>Areas</a>
-            <a href="#faq"      onClick={() => setMenuOpen(false)}>FAQ</a>
-            <a className="cl-btn-cta cl-btn-cta--mobile" href="#price" onClick={() => setMenuOpen(false)}>
-              Get my price →
+            <a href="#why" onClick={() => setMenuOpen(false)}>Why us</a>
+            <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
+            <a href="#reviews" onClick={() => setMenuOpen(false)}>Reviews</a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+            <a className="cl-btn-cta cl-btn-cta--mobile" href="#contact" onClick={() => setMenuOpen(false)}>
+              Book a service →
             </a>
           </nav>
         )}
@@ -144,8 +138,8 @@ export default function HeroSection({ isReady }) {
 
           {/* CTA row */}
           <div className="cl-cta-row">
-            <a className="cl-btn-primary" href="#price">
-              Get my price <span aria-hidden="true">→</span>
+            <a className="cl-btn-primary" href="#contact">
+              Book a service <span aria-hidden="true">→</span>
             </a>
 
             <div className="cl-trust-inline" aria-label="Trusted by 120K+ customers">

@@ -1,0 +1,231 @@
+/* ==========================================================================
+   FOOTER
+   Lives on the glossy page background, so it paints no colour block of its
+   own. The content sits in one frosted panel (the same glass as the cards);
+   below it a large faint wordmark runs off the bottom edge. Type and widths
+   come from the tokens in system.css.
+   ========================================================================== */
+
+.cl-footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(24px, 4vw, 56px);
+  font-family: var(--cl-font);
+  color: var(--cl-ink-soft);
+}
+
+.cl-footer__inner {
+  width: 100%;
+  max-width: var(--cl-max-wide);
+  margin: 0 auto;
+  padding: 0 var(--cl-gutter-wide);
+  box-sizing: border-box;
+}
+
+/* ---------- frosted panel ---------- */
+.cl-footer__panel {
+  padding: clamp(28px, 5vw, 72px);
+  border-radius: clamp(28px, 3.4vw, 48px);
+  background: var(--cl-card);
+  border: 1px solid var(--cl-card-line);
+  box-shadow: 0 30px 70px -40px rgba(16, 45, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.cl-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 5vw, 80px);
+  align-items: start;
+}
+
+/* ---------- statement + actions ---------- */
+.cl-footer__title {
+  margin: 0;
+  font-size: var(--cl-h2-sm);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--cl-navy);
+  text-wrap: balance;
+}
+
+.cl-footer__title em {
+  font-style: normal;
+  color: var(--cl-copper);
+}
+
+.cl-footer__sub {
+  max-width: 38ch;
+  margin: 16px 0 0;
+  font-size: var(--cl-body);
+  line-height: 1.65;
+  color: var(--cl-muted);
+}
+
+.cl-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.cl-footer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(16, 45, 80, 0.2);
+  background: rgba(255, 255, 255, 0.6);
+  font-size: var(--cl-small);
+  font-weight: 700;
+  color: var(--cl-navy);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.cl-footer__btn--solid {
+  border-color: var(--cl-navy);
+  background: var(--cl-navy);
+  color: #fff;
+  box-shadow: 0 14px 28px -14px rgba(16, 45, 80, 0.6);
+}
+
+.cl-footer__btn:hover,
+.cl-footer__btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cl-copper);
+}
+
+.cl-footer__btn--solid:hover,
+.cl-footer__btn--solid:focus-visible {
+  box-shadow: 0 20px 34px -14px rgba(16, 45, 80, 0.7);
+}
+
+/* ---------- link columns ---------- */
+.cl-footer__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+  gap: clamp(20px, 2.6vw, 36px);
+}
+
+.cl-footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--cl-small);
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.cl-footer__col h3 {
+  margin: 0 0 6px;
+  font-size: var(--cl-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cl-copper);
+}
+
+.cl-footer__col a {
+  color: var(--cl-navy);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cl-footer__col a:hover,
+.cl-footer__col a:focus-visible {
+  color: var(--cl-copper);
+  transform: translateX(3px);
+}
+
+.cl-footer__col address,
+.cl-footer__col p {
+  margin: 0;
+  font-style: normal;
+  color: var(--cl-muted);
+}
+
+/* ---------- legal row ---------- */
+.cl-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: clamp(32px, 5vw, 56px) 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--cl-line);
+  font-size: 13px;
+  color: var(--cl-muted);
+}
+
+.cl-footer__legal a {
+  color: var(--cl-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cl-footer__legal a:hover,
+.cl-footer__legal a:focus-visible {
+  color: var(--cl-copper);
+}
+
+/* ---------- wordmark running off the bottom edge ---------- */
+.cl-footer__word {
+  margin: clamp(4px, 1.5vw, 20px) 0 0;
+  padding: 0 0.05em;
+  font-size: clamp(64px, 17.5vw, 280px);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  color: transparent;
+  background: linear-gradient(180deg, rgba(16, 45, 80, 0.2) 0%, rgba(216, 137, 38, 0.12) 55%, rgba(16, 45, 80, 0) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* the descenders and bottom of the letters are cropped by the footer edge */
+  margin-bottom: -0.1em;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .cl-footer__top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .cl-footer__cols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cl-footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+  .cl-footer__actions {
+    flex-direction: column;
+  }
+  .cl-footer__btn {
+    width: 100%;
+  }
+  .cl-footer__legal {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-footer__btn,
+  .cl-footer__col a {
+    transition: none;
+  }
+}

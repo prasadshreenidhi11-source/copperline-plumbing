@@ -1,11 +1,6 @@
 
 import { useEffect, useState } from "react";
-import {
-  ShieldCheck,
-  UsersRound,
-  Star,
-  ArrowRight,
-} from "lucide-react";
+import { ShieldCheck, UsersRound, Star } from "lucide-react";
 import "./TestimonialsSection.css";
 
 const testimonials = [
@@ -74,44 +69,48 @@ const stats = [
 export default function TestimonialsSection() {
   const [startIndex, setStartIndex] = useState(0);
   const [animation, setAnimation] = useState("visible");
+  // three cards side by side on larger screens, one at a time on phones
+  const [perView, setPerView] = useState(3);
 
   useEffect(() => {
+    const query = window.matchMedia("(max-width: 700px)");
+    const update = () => setPerView(query.matches ? 1 : 3);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    // no auto-rotation for people who ask for reduced motion
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timers = [];
     const interval = setInterval(() => {
       setAnimation("exit");
 
-      setTimeout(() => {
-        setStartIndex((current) => (current + 3) % testimonials.length);
-        setAnimation("enter");
-
+      timers.push(
         setTimeout(() => {
-          setAnimation("visible");
-        }, 850);
-      }, 700);
+          setStartIndex((current) => (current + perView) % testimonials.length);
+          setAnimation("enter");
+
+          timers.push(setTimeout(() => setAnimation("visible"), 850));
+        }, 700)
+      );
     }, 5500);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => {
+      clearInterval(interval);
+      timers.forEach(clearTimeout);
+    };
+  }, [perView]);
 
-  const visibleTestimonials = [
-    testimonials[startIndex],
-    testimonials[(startIndex + 1) % testimonials.length],
-    testimonials[(startIndex + 2) % testimonials.length],
-  ];
+  const visibleTestimonials = Array.from(
+    { length: perView },
+    (_, i) => testimonials[(startIndex + i) % testimonials.length]
+  );
 
   return (
-    <section className="testimonials-section">
-      <video
-        className="testimonials-background-video"
-        src="/videos/fourth.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-      />
-
-      <div className="testimonials-video-overlay" />
-
+    <section className="testimonials-section" id="reviews" aria-labelledby="reviews-title">
       <div className="testimonials-container">
         <div className="testimonials-heading">
           <div className="testimonials-eyebrow">
@@ -120,10 +119,10 @@ export default function TestimonialsSection() {
             <span />
           </div>
 
-          <h2>
-            Trusted by Homeowners
+          <h2 id="reviews-title">
+            Trusted by homeowners
             <br />
-            Across the <span>Community</span>
+            across the <span>community</span>
           </h2>
 
           <p>Real people. Real experiences. Lasting trust.</p>
@@ -180,11 +179,6 @@ export default function TestimonialsSection() {
               );
             })}
           </div>
-
-          <a href="#more-testimonials" className="testimonials-button">
-            Read More Testimonials
-            <ArrowRight size={18} />
-          </a>
         </div>
       </div>
     </section>

@@ -1,0 +1,228 @@
+/* ==========================================================================
+   COPPERLINE DESIGN SYSTEM  (loaded last, so it has the final word)
+
+   1. Tokens          colours, type scale, widths, spacing
+   2. Page            one glossy background for the whole site
+   3. Sections        no section paints its own colour
+   4. Type            one family, one scale, one eyebrow / heading / lead style
+   5. Rhythm          the same section padding and content width everywhere
+   ========================================================================== */
+
+/* ---------- 1. tokens ---------- */
+:root {
+  --cl-navy: #102d50;
+  --cl-copper: #d88926;
+  --cl-ivory: #f8f5ef;
+  --cl-white: #ffffff;
+  --cl-muted: #53677f;
+  --cl-ink-soft: #3a4a5c;
+  --cl-font: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --cl-card: rgba(255, 255, 255, 0.72);
+  --cl-card-line: rgba(255, 255, 255, 0.92);
+  --cl-line: rgba(16, 45, 80, 0.12);
+
+  /* type scale: 32 / 16 on phones, up to 56 / 18 on large screens */
+  --cl-h2: clamp(32px, 4.2vw, 56px);
+  --cl-h2-sm: clamp(28px, 3.2vw, 44px);
+  --cl-h3: clamp(19px, 1.7vw, 24px);
+  --cl-lead: clamp(16px, 1.25vw, 18px);
+  --cl-body: 16px;
+  --cl-small: 14px;
+  --cl-eyebrow: 12px;
+
+  /* layout */
+  --cl-max: 1600px;
+  --cl-gutter: clamp(20px, 5vw, 72px);
+  /* the hero and footer run wider than the reading column */
+  --cl-max-wide: 1840px;
+  --cl-gutter-wide: clamp(16px, 3.4vw, 56px);
+  --cl-section-y: clamp(56px, 6.5vw, 96px); /* top and bottom of every section, so the gap between two is double */
+}
+
+/* ---------- 2. page ---------- */
+html {
+  background: var(--cl-ivory);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--cl-font);
+  color: var(--cl-navy);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* The glossy reflection sits behind everything and stays put while content
+   scrolls over it. A fixed pseudo-element is used instead of
+   background-attachment: fixed, which iOS Safari ignores. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--cl-ivory) url('/gloss-bg.webp') center / cover no-repeat;
+}
+
+.page {
+  display: block;
+  min-height: 0;
+  position: relative;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ---------- 3. sections: no separate background colours ---------- */
+.page,
+.page > *,
+.copperline-background,
+.copperline-background > * {
+  background: none !important;
+}
+
+/* the main wrapper clips decorative overflow without becoming a scroll box.
+   It must NOT isolate: the water artwork blends (multiply) with the glossy
+   page layer behind the content, and an isolated group has nothing to blend with. */
+.copperline-background {
+  overflow: clip;
+  isolation: auto;
+}
+
+/* ---------- 4. type ---------- */
+.ds-eyebrow,
+.page .wc-eyebrow,
+.page .testimonials-eyebrow,
+.page .cta-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(14px, 2vw, 22px);
+  font-family: var(--cl-font);
+  font-size: var(--cl-eyebrow);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cl-copper);
+}
+
+.ds-eyebrow > span,
+.page .testimonials-eyebrow > span,
+.page .cta-eyebrow::before,
+.page .cta-eyebrow::after {
+  content: '';
+  display: inline-block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+.page .cta-eyebrow {
+  justify-content: center;
+}
+
+.ds-h2,
+.page .wc-heading,
+.page .testimonials-heading h2,
+.page .cta-container h2 {
+  margin: 0;
+  font-family: var(--cl-font);
+  font-size: var(--cl-h2);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--cl-navy);
+  text-wrap: balance;
+}
+
+.ds-h2 em,
+.page .wc-heading__copper,
+.page .testimonials-heading h2 span,
+.page .cta-container h2 span {
+  font-style: normal;
+  color: var(--cl-copper);
+}
+
+.ds-lead,
+.page .wc-desc,
+.page .testimonials-heading p,
+.page .cta-container > p {
+  margin-top: 18px;
+  font-family: var(--cl-font);
+  font-size: var(--cl-lead);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--cl-ink-soft);
+  text-wrap: pretty;
+}
+
+.ds-lead {
+  margin-bottom: 0;
+}
+
+/* give the closing buttons room under the paragraph */
+.page .cta-actions {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.page .testimonials-heading p,
+.page .cta-container > p,
+.svc__head .ds-lead {
+  max-width: 56ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- 5. rhythm: shared section padding and content width ---------- */
+.page .wc-section {
+  min-height: 0;
+}
+
+.page .wc-inner {
+  max-width: var(--cl-max);
+  padding: var(--cl-section-y) var(--cl-gutter);
+}
+
+.page .testimonials-section,
+.page .cta-section {
+  padding: var(--cl-section-y) var(--cl-gutter);
+}
+
+.page .testimonials-container {
+  max-width: calc(var(--cl-max) - 2 * var(--cl-gutter));
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* the hero runs on the wider column (the footer does too, see Footer.css) */
+.page .cl-hero__header-inner,
+.page .cl-hero__body {
+  max-width: var(--cl-max-wide);
+  padding-left: var(--cl-gutter-wide);
+  padding-right: var(--cl-gutter-wide);
+}
+
+/* phones: smaller gutters, the artwork sits under the copy */
+@media (max-width: 768px) {
+  .page .wc-inner {
+    padding-bottom: 0;
+  }
+}

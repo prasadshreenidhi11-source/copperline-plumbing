@@ -394,87 +394,96 @@
   }
 }
 
+/* ==========================================================================
+   RIGHT-SIDE ARTWORK  (water splash + three photo cards, why-copperline.png)
+
+   The PNG carries its own pale backdrop. mix-blend-mode: multiply lets the
+   section's continuous page background show through those near-white pixels,
+   and the edge mask feathers whatever is left, so the artwork never reads as
+   a separate coloured box. The motion is one slow float, nothing sharp.
+   ========================================================================== */
 .wc-visual {
   position: absolute;
   top: 50%;
-  right: 4%;
+  /* sit inside the same content column as the copy on very wide screens */
+  right: calc(max(0px, (100% - var(--cl-max)) / 2) + var(--cl-gutter) * 0.6);
   transform: translateY(-50%);
-  width: min(43vw, 693px);
-  aspect-ratio: 1.06 / 1;
+  width: min(44vw, 660px);
+  aspect-ratio: 810 / 720;
   z-index: 5;
-  overflow: hidden;
   pointer-events: none;
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
 }
 
-.wc-visual video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  background: transparent;
-}
-
-
-/* Mobile */
-@media (max-width: 768px) {
-  .wc-visual {
-    position: relative;
-    top: auto;
-    right: auto;
-    transform: none;
-
-    width: min(100%, 520px);
-    margin: 35px auto 0;
-  }
-}
-
-/* ==========================================
-   WHY COPPERLINE — RIGHT-SIDE VIDEO
-========================================== */
-
-.wc-visual {
-  position: absolute;
-  top: 50%;
-  right: 4%;
-  transform: translateY(-50%);
-  width: min(43vw, 693px);
-  aspect-ratio: 1.06 / 1;
-  z-index: 5;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.wc-visual video {
+.wc-art {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
   background: transparent;
+  /* the clip carries the motion; the box only fades in once */
+  opacity: 0;
+  transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Tablet */
-@media (max-width: 1024px) {
+.wc-section.wc-visible .wc-art {
+  opacity: 1;
+}
+
+/* Keep Why Copperline copy visible even if the observer is late */
+.wc-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tablet: give the copy and the artwork their own columns */
+@media (min-width: 769px) and (max-width: 1024px) {
   .wc-visual {
     right: 2%;
-    width: 42vw;
+    width: 44vw;
+  }
+  .wc-copy {
+    max-width: min(480px, 50vw);
   }
 }
 
-/* Mobile */
+/* Phone / narrow tablet: stack copy first, artwork underneath.
+   (The artwork used to sit beside the copy as a flex sibling, which squeezed
+   the text into the right half and clipped the image.) */
 @media (max-width: 768px) {
+  .wc-section {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding-bottom: clamp(24px, 6vw, 48px);
+  }
+  .wc-inner {
+    order: 1;
+  }
   .wc-visual {
     position: relative;
     top: auto;
     right: auto;
     transform: none;
+    order: 2;
     width: min(100%, 520px);
-    margin: 30px auto 0;
+    margin: 0 auto;
   }
 }
-/* Keep Why Copperline content visible */
-.wc-copy {
-  opacity: 1;
-  transform: translateY(0);
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-art {
+    opacity: 1 !important;
+    transition: none !important;
+  }
 }

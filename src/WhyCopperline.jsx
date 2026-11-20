@@ -3,38 +3,27 @@ import './WhyCopperline.css'
 
 export default function WhyCopperline() {
   const sectionRef = useRef(null)
-  const videoRef  = useRef(null)
+  const videoRef = useRef(null)
 
-  /* ── Scroll-triggered playback + copy reveal ── */
+  /* ── In view: fade the artwork in once, play the water clip only while the
+        section is on screen, and never autoplay for reduced-motion users ── */
   useEffect(() => {
-    const video   = videoRef.current
     const section = sectionRef.current
-    if (!video || !section) return
+    const video = videoRef.current
+    if (!section) return
+
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          /*
-           * Restart from the beginning every time the section enters view
-           * so the copper-pipe water intro always plays fresh.
-           */
-          video.currentTime = 0
-          video.play().catch(() => {})
-          /* Trigger copy reveal */
           section.classList.add('wc-visible')
+          if (!calm) video?.play().catch(() => {})
         } else {
-          video.pause()
+          video?.pause()
         }
       },
-      {
-        /*
-         * Two thresholds:
-         *  0.15 — section considered "in view" (start playing)
-         *  0.05 — section considered "out of view" (pause)
-         * The browser picks whichever threshold is crossed first.
-         */
-        threshold: [0.05, 0.15],
-      }
+      { threshold: [0.05, 0.15] }
     )
 
     io.observe(section)
@@ -45,15 +34,21 @@ export default function WhyCopperline() {
     <section className="wc-section" id="why" ref={sectionRef} aria-label="Why Copperline">
 
       <div className="wc-visual">
-  <video
-    src="/videos/whycooperline.mp4"
-    autoPlay
-    muted
-    loop
-    playsInline
-    preload="auto"
-  />
-</div>
+        <video
+          ref={videoRef}
+          className="wc-art"
+          src="/videos/why-water.mp4"
+          poster="/why-water-poster.webp"
+          width="810"
+          height="720"
+          muted
+          loop
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          aria-label="Water slowly swirling around a modern home, a kitchen tap and a family house"
+        />
+      </div>
 
       {/* ── SUBTLE LEFT-SIDE VEIL so text stays legible over the video ── */}
       <div className="wc-veil" aria-hidden="true" />
@@ -71,15 +66,14 @@ export default function WhyCopperline() {
 
           {/* Heading */}
           <h2 className="wc-heading">
-            Your Trusted Partner<br />
-            for{' '}
-            <span className="wc-heading__copper">Plumbing Solutions</span>
+            Your trusted partner for{' '}
+            <span className="wc-heading__copper">plumbing solutions</span>
           </h2>
 
           {/* Description */}
           <p className="wc-desc">
             From small repairs to complex installations, we're committed
-            to&nbsp;delivering reliable, high&#8209;quality plumbing services&nbsp;—&nbsp;always.
+            to&nbsp;delivering reliable, high&#8209;quality plumbing services you can count on.
           </p>
 
           {/* Feature pills */}
@@ -153,7 +147,7 @@ export default function WhyCopperline() {
           </ul>
 
           {/* CTA */}
-          <a className="wc-btn" href="#how">
+          <a className="wc-btn" href="#services">
             Learn More <span aria-hidden="true">→</span>
           </a>
 
