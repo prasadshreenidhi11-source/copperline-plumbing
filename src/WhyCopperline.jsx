@@ -44,17 +44,16 @@ export default function WhyCopperline() {
   return (
     <section className="wc-section" id="why" ref={sectionRef} aria-label="Why Copperline">
 
-      {/* ── FULL-SECTION VIDEO BACKGROUND ── */}
-      <video
-        ref={videoRef}
-        className="wc-video"
-        src="/videos/secsection.mp4"
-        muted
-        playsInline
-        loop
-        preload="metadata"
-        aria-hidden="true"
-      />
+      <div className="wc-visual">
+  <video
+    src="/videos/whycooperline.mp4"
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="auto"
+  />
+</div>
 
       {/* ── SUBTLE LEFT-SIDE VEIL so text stays legible over the video ── */}
       <div className="wc-veil" aria-hidden="true" />

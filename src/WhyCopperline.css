@@ -393,3 +393,88 @@
     transition: none !important;
   }
 }
+
+.wc-visual {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  transform: translateY(-50%);
+  width: min(43vw, 693px);
+  aspect-ratio: 1.06 / 1;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wc-visual video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+}
+
+
+/* Mobile */
+@media (max-width: 768px) {
+  .wc-visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+
+    width: min(100%, 520px);
+    margin: 35px auto 0;
+  }
+}
+
+/* ==========================================
+   WHY COPPERLINE — RIGHT-SIDE VIDEO
+========================================== */
+
+.wc-visual {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  transform: translateY(-50%);
+  width: min(43vw, 693px);
+  aspect-ratio: 1.06 / 1;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wc-visual video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .wc-visual {
+    right: 2%;
+    width: 42vw;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .wc-visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: min(100%, 520px);
+    margin: 30px auto 0;
+  }
+}
+/* Keep Why Copperline content visible */
+.wc-copy {
+  opacity: 1;
+  transform: translateY(0);
+}

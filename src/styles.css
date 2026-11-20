@@ -559,3 +559,67 @@ h1 {
     transition-duration: 0.01s;
   }
 }
+/* Clean separator between website sections */
+.why-copperline {
+  border-top: 2px solid #111111;
+}
+
+/* ==========================================
+   COPPERLINE — CONTINUOUS STATIC BACKGROUND
+   WHY COPPERLINE THROUGH CTA
+========================================== */
+
+.copperline-background {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  overflow: hidden;
+
+  background-color: #edf4fc;
+
+  background-image:
+    radial-gradient(
+      ellipse at 12% 15%,
+      rgba(255, 248, 240, 0.95) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 88% 45%,
+      rgba(216, 232, 243, 0.8) 0%,
+      transparent 52%
+    ),
+    linear-gradient(
+      110deg,
+      #fff8f0 0%,
+      #f4f6f7 48%,
+      #e6f1f8 100%
+    );
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Make all four sections transparent */
+
+.copperline-background .wc-section,
+.copperline-background .service-experience,
+.copperline-background .testimonials-section,
+.copperline-background .cta-section {
+  background: transparent !important;
+}
+
+/* Remove individual background videos */
+
+.copperline-background .wc-video,
+.copperline-background .service-background,
+.copperline-background .testimonials-background-video {
+  display: none !important;
+}
+
+/* Remove individual video overlays */
+
+.copperline-background .wc-veil,
+.copperline-background .service-background-overlay,
+.copperline-background .testimonials-video-overlay {
+  display: none !important;
+}

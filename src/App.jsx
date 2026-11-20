@@ -4,6 +4,9 @@ import HeroSection from './HeroSection.jsx'
 import WhyCopperline from './WhyCopperline.jsx'
 import { Areas, Commercial, Faq, Flow, Footer, HomeCheck, PriceBook, WhyUs } from './Sections.jsx'
 import { House, HotWater, Services, Spot, Tape } from './Extras.jsx'
+import ServicesSection from './ServicesSection.jsx'
+import TestimonialsSection from "./TestimonialsSection";
+import CTASection from "./CTASection";
 import { useRevealOnScroll } from './hooks.js'
 
 // All business details below are placeholders for a demo brand.
@@ -62,12 +65,17 @@ export default function App() {
         {/* REDESIGNED COPPERLINE HERO SECTION — header is embedded inside */}
         <HeroSection isReady={ready} />
 
-        {/* ── SECOND SECTION: WHY COPPERLINE (video background) ── */}
-        <WhyCopperline />
-
-        <Services />
+        
+        {/* CONTINUOUS STATIC BACKGROUND — SECOND SECTION TO CTA */}
+        <main className="copperline-background">
+          <WhyCopperline />
+          <ServicesSection />
+          <TestimonialsSection />
+          <CTASection />
+        </main>
 
         <section className="stats" aria-label="Key numbers">
+
           <div className="wrap stats-grid">
             {STATS.map((s) => (
               <div className="stat" key={s.label}>
