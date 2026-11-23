@@ -1,216 +1,591 @@
 /* ==========================================================================
-   WHAT WE DO  (Copperline / services)
-   Four cards in one row on desktop, two on tablet, one on phone. Type, widths
-   and spacing come from the shared tokens in system.css. Each card shows a
-   still; its clip fades in on hover (or while on screen on touch devices).
-   The 4:3 media crop also trims the corner watermark on the source images.
+   COPPERLINE SERVICE ACCORDION & DYNAMIC MEDIA DISPLAY
+   Matches attached reference design precisely while preserving Copperline
+   tokens, typography, colors, and glossy backgrounds.
    ========================================================================== */
 
-.svc {
+.cl-copperline-section {
   position: relative;
-  padding: var(--cl-section-y) 0;
+  padding: clamp(48px, 6vw, 90px) 0 clamp(64px, 7vw, 110px);
+  overflow: hidden;
 }
 
-.svc__inner {
+/* Background delicate hydraulic architectural curves */
+.cl-bg-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cl-bg-lines svg {
   width: 100%;
-  max-width: var(--cl-max);
+  height: 100%;
+}
+
+.cl-section-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--cl-max, 1440px);
   margin: 0 auto;
-  padding: 0 var(--cl-gutter);
+  padding: 0 var(--cl-gutter, clamp(20px, 4vw, 64px));
   box-sizing: border-box;
 }
 
-.svc__head {
-  max-width: 720px;
-  margin: 0 auto clamp(40px, 5vw, 64px);
-  text-align: center;
-}
-
-.svc__head .ds-eyebrow {
-  justify-content: center;
-}
-
-.svc__head .ds-lead {
-  margin-top: 18px;
-}
-
-/* ---------- grid ---------- */
-.svc__grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 1.8vw, 28px);
-}
-
-/* ---------- card ---------- */
-.svc-card {
-  position: relative;
+/* Top control pills */
+.cl-top-bar {
   display: flex;
-  border-radius: 28px;
-  background: var(--cl-card);
-  border: 1px solid var(--cl-card-line);
-  box-shadow: 0 18px 44px -26px rgba(16, 45, 80, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  overflow: hidden;
-
-  /* reveal */
-  opacity: 0;
-  transform: translateY(26px);
-  transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms),
-    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  padding: 0 4px;
 }
 
-.svc-card.is-in {
-  opacity: 1;
-  transform: none;
+.cl-index-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cl-navy, #102d50);
+  opacity: 0.85;
 }
 
-/* once revealed, hover lift uses its own quicker timing */
-.svc-card.is-in:hover,
-.svc-card.is-in:focus-within {
-  transform: translateY(-6px);
-  box-shadow: 0 30px 60px -28px rgba(16, 45, 80, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+.cl-autocycle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(16, 45, 80, 0.12);
+  box-shadow: 0 2px 8px rgba(16, 45, 80, 0.04);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cl-navy, #102d50);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.svc-card__link {
+.cl-autocycle-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(216, 137, 38, 0.4);
+}
+
+.cl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cl-dot--copper {
+  background: var(--cl-copper, #d88926);
+  box-shadow: 0 0 6px rgba(216, 137, 38, 0.6);
+}
+
+.cl-dot--green {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+}
+
+.cl-dot--dim {
+  background: #94a3b8;
+}
+
+/* ---------- Grid Layout: Left Accordion & Right Media ---------- */
+.cl-services-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+
+/* ---------- LEFT SIDE: ACCORDION LIST ---------- */
+.cl-accordion-col {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  color: inherit;
-  text-decoration: none;
-  outline-offset: -3px;
+  gap: 12px;
 }
 
-/* ---------- media ---------- */
-.svc-card__media {
+/* Individual Service Item */
+.cl-service-item {
   position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #e9eef5;
+  background: transparent;
+  border-radius: 24px;
+  border: 1px solid transparent;
+  padding: 18px 24px;
+  cursor: pointer;
+  transition:
+    background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
 }
 
-.svc-card__media img,
-.svc-card__media video {
+/* Hover or keyboard focus on unexpanded row */
+.cl-service-item.is-collapsed:hover {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(16, 45, 80, 0.06);
+}
+
+/* Expanded Card Styling - Exactly matches the white card in reference */
+.cl-service-item.is-expanded {
+  background: #ffffff;
+  border-color: rgba(216, 137, 38, 0.16);
+  box-shadow:
+    0 16px 40px -18px rgba(16, 45, 80, 0.14),
+    0 4px 16px -6px rgba(216, 137, 38, 0.08);
+  padding: 26px 28px 22px;
+  cursor: default;
+}
+
+/* Bottom subtle copper accent bar on active card */
+.cl-service-item.is-expanded::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 28px;
+  width: 52px;
+  height: 2px;
+  background: var(--cl-copper, #d88926);
+  border-radius: 2px;
+}
+
+/* Row Header */
+.cl-service-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Number Badges */
+.cl-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(16, 45, 80, 0.12);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--cl-navy, #102d50);
+  transition: all 0.35s ease;
+  flex-shrink: 0;
+}
+
+.cl-number-badge--active {
+  background: var(--cl-navy, #102d50);
+  color: #ffffff;
+  border-color: var(--cl-navy, #102d50);
+  box-shadow: 0 4px 12px rgba(16, 45, 80, 0.25);
+}
+
+/* Service Title */
+.cl-service-title {
+  margin: 0;
+  flex: 1;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 700;
+  color: var(--cl-navy, #102d50);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+/* Icon box on the right of header */
+.cl-icon-box {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cl-navy, #102d50);
+  opacity: 0.6;
+  border-radius: 12px;
+  transition: all 0.35s ease;
+  flex-shrink: 0;
+}
+
+.cl-icon-box--active {
+  background: rgba(216, 137, 38, 0.12);
+  color: var(--cl-copper, #d88926);
+  opacity: 1;
+}
+
+/* Drawer / Expandable Area using CSS Grid 0fr -> 1fr */
+.cl-service-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cl-service-item.is-expanded .cl-service-drawer {
+  grid-template-rows: 1fr;
+}
+
+.cl-drawer-inner {
+  overflow: hidden;
+  padding-left: 54px; /* Aligns with title text nicely */
+}
+
+.cl-service-desc {
+  margin: 14px 0 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--cl-muted, #53677f);
+  max-width: 440px;
+}
+
+/* Spec Pills */
+.cl-service-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.cl-spec-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(248, 245, 239, 0.85);
+  border: 1px solid rgba(16, 45, 80, 0.08);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cl-ink-soft, #3a4a5c);
+  white-space: nowrap;
+}
+
+/* Drawer Footer */
+.cl-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  margin-bottom: 4px;
+}
+
+.cl-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cl-navy, #102d50);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.cl-card-cta:hover {
+  color: var(--cl-copper, #d88926);
+}
+
+.cl-cta-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cl-copper, #d88926);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cl-card-cta:hover .cl-cta-circle {
+  transform: translate(2px, -2px) scale(1.08);
+}
+
+.cl-spec-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cl-muted, #53677f);
+  opacity: 0.65;
+}
+
+/* ---------- RIGHT SIDE: DYNAMIC MEDIA DISPLAY ---------- */
+.cl-media-col {
+  position: relative;
+  width: 100%;
+}
+
+.cl-media-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  max-height: 600px;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 64px -22px rgba(16, 45, 80, 0.22),
+    0 8px 24px -10px rgba(16, 45, 80, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: #e2e8f0;
+}
+
+/* Media top badges */
+.cl-media-topbar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.cl-spec-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 45, 80, 0.82);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cl-watertight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--cl-navy, #102d50);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.cl-watertight-badge .cl-badge-icon {
+  color: #059669;
+}
+
+/* Stacked Image & Video */
+.cl-media-stack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cl-media-img,
+.cl-media-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 45% 50%;
+  object-position: center;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.svc-card__media img {
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.svc-card.is-playing .svc-card__media img,
-.svc-card:hover .svc-card__media img {
-  transform: scale(1.05);
-}
-
-.svc-card__media video {
-  opacity: 0;
-  transition: opacity 0.9s ease;
-}
-
-.svc-card.is-playing .svc-card__media video {
+.cl-media-img.is-visible {
   opacity: 1;
 }
 
-.svc-card__num {
+.cl-media-img.is-faded {
+  opacity: 0;
+}
+
+.cl-media-video.is-visible {
+  opacity: 1;
+}
+
+.cl-media-video.is-faded {
+  opacity: 0;
+}
+
+/* Bottom Information Card Overlay - floating in bottom left */
+.cl-media-bottom-card {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  font-size: var(--cl-eyebrow);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--cl-navy);
-}
-
-/* ---------- body ---------- */
-.svc-card__body {
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 5;
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: clamp(20px, 2vw, 28px);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: auto;
 }
 
-.svc-card__body h3 {
-  margin: 0;
-  font-size: var(--cl-h3);
+.cl-bottom-card-content {
+  background: rgba(248, 245, 239, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 18px 22px;
+  max-width: 410px;
+  box-shadow: 0 12px 32px rgba(16, 45, 80, 0.16);
+  animation: clCardFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes clCardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cl-bottom-category {
+  display: block;
+  font-size: 10.5px;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--cl-navy);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cl-copper, #d88926);
+  margin-bottom: 5px;
 }
 
-.svc-card__body p {
-  margin: 12px 0 0;
-  font-size: var(--cl-small);
-  line-height: 1.65;
-  color: var(--cl-muted);
+.cl-bottom-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--cl-navy, #102d50);
 }
 
-.svc-card__cta {
-  margin-top: auto;
-  padding-top: 20px;
-  display: inline-flex;
+.cl-bottom-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cl-muted, #53677f);
+}
+
+/* Navigation Arrow Buttons */
+.cl-nav-arrows {
+  display: flex;
   align-items: center;
   gap: 8px;
-  font-size: var(--cl-small);
-  font-weight: 700;
-  color: var(--cl-copper);
+  flex-shrink: 0;
 }
 
-.svc-card__cta span {
-  display: inline-block;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+.cl-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.svc-card:hover .svc-card__cta span,
-.svc-card:focus-within .svc-card__cta span {
-  transform: translate(3px, -3px);
+.cl-nav-btn--prev {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--cl-navy, #102d50);
+  box-shadow: 0 4px 14px rgba(16, 45, 80, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-/* ---------- responsive ---------- */
-@media (max-width: 1100px) {
-  .svc__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.cl-nav-btn--prev:hover {
+  background: #ffffff;
+  transform: scale(1.06);
+}
+
+.cl-nav-btn--next {
+  background: var(--cl-copper, #d88926);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(216, 137, 38, 0.35);
+}
+
+.cl-nav-btn--next:hover {
+  background: #c3781e;
+  transform: scale(1.06);
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+@media (max-width: 1024px) {
+  .cl-services-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .cl-media-viewport {
+    aspect-ratio: 16 / 10;
+    max-height: 480px;
   }
 }
 
 @media (max-width: 640px) {
-  .svc__grid {
-    grid-template-columns: 1fr;
+  .cl-service-item {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .cl-service-item.is-expanded {
+    padding: 20px 18px 18px;
+  }
+
+  .cl-drawer-inner {
+    padding-left: 0;
+    margin-top: 12px;
+  }
+
+  .cl-media-viewport {
+    aspect-ratio: 1 / 1;
+    border-radius: 26px;
+  }
+
+  .cl-media-bottom-card {
+    flex-direction: column;
+    align-items: stretch;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .cl-bottom-card-content {
+    max-width: none;
+    padding: 14px 16px;
+  }
+
+  .cl-nav-arrows {
+    align-self: flex-end;
+    margin-top: -36px;
+    margin-right: 8px;
   }
 }
 
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  .svc-card,
-  .svc-card__media img,
-  .svc-card__media video,
-  .svc-card__cta span {
+  .cl-service-item,
+  .cl-service-drawer,
+  .cl-media-img,
+  .cl-media-video,
+  .cl-nav-btn,
+  .cl-card-cta,
+  .cl-cta-circle {
     transition: none !important;
-  }
-  .svc-card {
-    opacity: 1;
-    transform: none;
-  }
-  .svc-card:hover .svc-card__media img {
-    transform: none;
+    animation: none !important;
   }
 }
