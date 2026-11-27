@@ -37,7 +37,7 @@
   /* the hero and footer run wider than the reading column */
   --cl-max-wide: 1840px;
   --cl-gutter-wide: clamp(16px, 3.4vw, 56px);
-  --cl-section-y: clamp(56px, 6.5vw, 96px); /* top and bottom of every section, so the gap between two is double */
+  --cl-section-y: clamp(32px, 3.8vw, 52px); /* top and bottom of every section, balanced vertical rhythm */
 }
 
 /* ---------- 2. page ---------- */
@@ -203,7 +203,7 @@ textarea {
 
 .page .testimonials-section,
 .page .cta-section {
-  padding: var(--cl-section-y) var(--cl-gutter);
+  padding: clamp(32px, 3.6vw, 48px) var(--cl-gutter);
 }
 
 .page .testimonials-container {
