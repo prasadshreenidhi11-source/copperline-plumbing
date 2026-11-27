@@ -226,3 +226,164 @@ textarea {
     padding-bottom: 0;
   }
 }
+
+/* ---------- 6. readable sizes: nothing below 12px, supporting text 13-15px ---------- */
+.page .cl-eyebrow {
+  font-size: clamp(12px, 0.85vw, 13px);
+}
+
+.page .cl-trust-text strong {
+  font-size: clamp(14px, 0.95vw, 15px);
+}
+
+.page .cl-trust-text span {
+  font-size: clamp(13px, 0.9vw, 14px);
+  color: var(--cl-ink-soft);
+}
+
+.page .cl-badge-text strong {
+  font-size: clamp(13px, 0.9vw, 14px);
+}
+
+.page .cl-description {
+  font-size: clamp(16px, 1.15vw, 18px);
+}
+
+.page .wc-feat {
+  align-items: center;
+}
+
+.page .wc-feat strong {
+  font-size: clamp(14px, 1vw, 15.5px);
+}
+
+.page .wc-feat span:not(.wc-feat__icon) {
+  font-size: clamp(13px, 0.9vw, 14px);
+}
+
+.page .testimonial-quote {
+  font-size: clamp(16px, 1.15vw, 18px);
+  font-weight: 500;
+}
+
+.page .testimonial-stat span {
+  font-size: 13px;
+  white-space: normal;
+}
+
+.page .cta-trust-line {
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .page .cl-eyebrow {
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+  }
+
+  .page .cl-eyebrow__line {
+    width: 20px;
+  }
+
+  .page .cl-heading__navy,
+  .page .cl-heading__copper {
+    font-size: clamp(36px, 10.4vw, 52px);
+    line-height: 1.06;
+  }
+
+  .page .cl-badge-text strong {
+    font-size: 12px;
+  }
+
+  /* three stats in one tidy row instead of a tall list */
+  .page .testimonials-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .page .testimonial-stat {
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 6px;
+    text-align: center;
+    border-bottom: 0;
+    border-right: 1px solid var(--cl-line);
+  }
+
+  .page .testimonial-stat:last-child {
+    border-right: 0;
+  }
+
+  .page .testimonial-stat span {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .page .testimonial-card {
+    min-height: 0;
+  }
+}
+
+/* tablet: a headline that matches the screen, wrapped so the underline fits it */
+@media (min-width: 641px) and (max-width: 768px) {
+  .page .cl-heading__navy,
+  .page .cl-heading__copper {
+    font-size: 54px;
+    line-height: 1.06;
+  }
+
+  .page .cl-heading__copper {
+    max-width: 7.2em;
+  }
+}
+
+@media (max-width: 640px) {
+  .page .testimonials-stats {
+    align-items: start;
+  }
+}
+
+/* ---------- 7. one vertical rhythm for every section ---------- */
+:root {
+  --cl-section-y: clamp(44px, 5vw, 80px);
+}
+
+.page .wc-inner,
+.page .cl-copperline-section,
+.page .testimonials-section,
+.page .cta-section {
+  padding-top: var(--cl-section-y);
+  padding-bottom: var(--cl-section-y);
+}
+
+.page .wc-eyebrow {
+  margin-top: 0;
+}
+
+.page .testimonials-heading {
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+.page .testimonials-grid,
+.page .testimonial-card {
+  min-height: 270px;
+}
+
+@media (max-width: 768px) {
+  .page .wc-inner {
+    padding-bottom: 0;
+  }
+
+  .page .wc-section {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .page .testimonials-grid,
+  .page .testimonial-card {
+    min-height: 250px;
+  }
+}

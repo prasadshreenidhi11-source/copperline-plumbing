@@ -3,7 +3,6 @@ import Preloader from './Preloader.jsx'
 import HeroSection from './HeroSection.jsx'
 import WhyCopperline from './WhyCopperline.jsx'
 import ServicesSection from './ServicesSection.jsx'
-import TestimonialsSection from './TestimonialsSection.jsx'
 import CTASection from './CTASection.jsx'
 import Footer from './Footer.jsx'
 
@@ -32,13 +31,12 @@ export default function App() {
           <WhyCopperline />
           {/* 3 */}
           <ServicesSection />
+          {/* TestimonialsSection.jsx is switched off until there are real reviews and figures */}
           {/* 4 */}
-          <TestimonialsSection />
-          {/* 5 */}
           <CTASection />
         </main>
 
-        {/* 6 */}
+        {/* 5 */}
         <Footer />
       </div>
     </>

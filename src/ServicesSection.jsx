@@ -6,9 +6,7 @@ import {
   Flame,
   ArrowUpRight,
   ChevronLeft,
-  ChevronRight,
-  CheckCircle2,
-  Wrench
+  ChevronRight
 } from 'lucide-react'
 import './ServicesSection.css'
 
@@ -23,7 +21,7 @@ const SERVICES = [
     pills: ['Ceramic Cartridge Fit', 'High-Pressure Aerators', 'Drip-Stop Calibration'],
     specTitle: 'Architectural Tapware & Mixer Calibration',
     specDesc:
-      'Zero-drip seating, thermostatic temperature balancing, and concealed fixture alignment engineered for lifelong smooth flow.',
+      'Zero-drip seating, thermostatic temperature balancing, and concealed fixture alignment for a smooth, steady flow.',
     image: '/services/tap.webp',
     video: '/videos/tap.mp4',
     icon: (
@@ -53,7 +51,7 @@ const SERVICES = [
     pills: ['Freestanding Tub Rough-In', 'Concealed Floor Fillers', 'Overflow & Drain Sealing'],
     specTitle: 'Freestanding & Alcove Sanctuary Engineering',
     specDesc:
-      'Sub-floor trap alignment & high-flow tub filler integration with 100% moisture barrier insulation.',
+      'Sub-floor trap alignment & high-flow tub filler integration with moisture barrier insulation.',
     image: '/services/bathtub.webp',
     video: '/videos/bathtub.mp4',
     icon: (
@@ -232,11 +230,16 @@ export default function ServicesSection() {
       </div>
 
       <div className="cl-section-inner">
-        {/* Top Control Eyebrows */}
+        {/* Section heading + auto-cycle control */}
         <div className="cl-top-bar">
-          <div className="cl-index-pill">
-            <span className="cl-dot cl-dot--copper" />
-            <span className="cl-pill-text">SERVICE INDEX // 01 — 04</span>
+          <div>
+            <p className="ds-eyebrow">
+              <span aria-hidden="true" />
+              What we do
+            </p>
+            <h2 className="ds-h2" id="copperline-services-title">
+              Installed properly. <em>Repaired quickly.</em>
+            </h2>
           </div>
 
           <button
@@ -305,7 +308,6 @@ export default function ServicesSection() {
                             <ArrowUpRight size={14} />
                           </span>
                         </a>
-                        <span className="cl-spec-tag">SPEC 0{index + 1}/04</span>
                       </div>
                     </div>
                   </div>
@@ -317,18 +319,6 @@ export default function ServicesSection() {
           {/* RIGHT SIDE: Dynamic Media Display */}
           <div className="cl-media-col">
             <div className="cl-media-viewport">
-              {/* Top Badges overlaying media */}
-              <div className="cl-media-topbar">
-                <div className="cl-spec-pill-badge">
-                  <span className="cl-dot cl-dot--copper" />
-                  <span>PRECISION SPEC // {currentService.number}</span>
-                </div>
-                <div className="cl-watertight-badge">
-                  <CheckCircle2 size={13} className="cl-badge-icon" />
-                  <span>WATERTIGHT TESTED</span>
-                </div>
-              </div>
-
               {/* Media Container: Image with crossfade to Video */}
               <div className="cl-media-stack">
                 <img

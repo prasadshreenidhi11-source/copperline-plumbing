@@ -91,7 +91,7 @@ export default function WhyCopperline() {
               </span>
               <div>
                 <strong>Expert Technicians</strong>
-                <span>Skilled &amp; Certified</span>
+                <span>Repairs &amp; Installs</span>
               </div>
             </li>
 
@@ -139,7 +139,7 @@ export default function WhyCopperline() {
                 </svg>
               </span>
               <div>
-                <strong>100% Satisfaction Guaranteed</strong>
+                <strong>Tidy Workmanship</strong>
                 <span>Your Comfort, Our Priority</span>
               </div>
             </li>

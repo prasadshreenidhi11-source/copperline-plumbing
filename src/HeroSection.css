@@ -264,6 +264,34 @@
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
+/* open state: the three bars ease into a close icon */
+.hero-nav-hamburger[aria-expanded='true'] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hero-nav-hamburger[aria-expanded='true'] span:nth-child(2) {
+  opacity: 0;
+}
+
+.hero-nav-hamburger[aria-expanded='true'] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.hero-nav-hamburger span {
+  margin: 0 auto;
+}
+
+.page .hero-nav-hamburger {
+  width: 44px;
+  height: 44px;
+}
+
+.page .hero-nav-mobile-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+}
+
 /* Mobile menu */
 .hero-nav-mobile-menu {
   position: absolute;
@@ -744,6 +772,71 @@
 
   .cl-badge-sep {
     height: 28px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   TABLET: keep the paragraph clear of the plumber
+───────────────────────────────────────────── */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .cl-hero__content {
+    max-width: min(480px, 48vw);
+  }
+
+  .cl-description {
+    max-width: 38ch;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   MOBILE (≤ 768px): stacked, static hero.
+   Copy sits on a clean background, the photo sits under it,
+   so no text ever runs over the picture.
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cl-hero {
+    min-height: 0;
+  }
+
+  .cl-hero__body {
+    flex: none;
+    align-items: flex-start;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .cl-hero__content {
+    max-width: 560px;
+  }
+
+  .cl-hero__video-wrap {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: auto;
+    aspect-ratio: 4 / 3.3;
+    max-height: 520px;
+    overflow: hidden;
+  }
+
+  .cl-hero__video {
+    object-position: 68% 40%;
+  }
+
+  /* only a soft top edge, so the photo melts into the page */
+  .cl-hero__blend {
+    background: linear-gradient(180deg, var(--cl-ivory) 0%, rgba(248, 245, 239, 0) 16%);
+  }
+
+  .cl-service-badge {
+    position: relative;
+    order: 3;
+    align-self: stretch;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: -40px 12px 12px;
+    background: rgba(255, 255, 255, 0.92);
   }
 }
 

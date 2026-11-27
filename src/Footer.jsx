@@ -18,7 +18,7 @@ export default function Footer() {
               </p>
 
               <p className="cl-footer__sub">
-                Upfront prices, licensed plumbers and tidy work on every visit.
+                Taps, bathtubs, pipes and geysers, installed and repaired with tidy work.
               </p>
 
               <div className="cl-footer__actions">
@@ -36,7 +36,6 @@ export default function Footer() {
                 <h3>Explore</h3>
                 <a href="#why">Why Copperline</a>
                 <a href="#services">What we do</a>
-                <a href="#reviews">Reviews</a>
                 <a href="#contact">Contact</a>
               </nav>
 
@@ -65,7 +64,7 @@ export default function Footer() {
           </div>
 
           <p className="cl-footer__legal">
-            <span>© 2026 Copperline Plumbing Co. Licence no. 000000.</span>
+            <span>© 2026 Copperline Plumbing Co.</span>
             <span>Demo site. All business details are placeholders.</span>
             <a href="#top">Back to top ↑</a>
           </p>

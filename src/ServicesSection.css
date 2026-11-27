@@ -576,6 +576,68 @@
   }
 }
 
+/* ---------- Heading row and readable sizes ---------- */
+.cl-top-bar {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.cl-autocycle-btn {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+.cl-service-desc {
+  font-size: 15.5px;
+}
+
+.cl-spec-pill {
+  font-size: 13px;
+}
+
+.cl-bottom-category {
+  font-size: 12px;
+}
+
+.cl-bottom-desc {
+  font-size: 14px;
+}
+
+/* Tablet and phone: photo first, so a tap on a service visibly changes it.
+   The info card is hidden because the open service already says the same. */
+@media (max-width: 1024px) {
+  .cl-media-col {
+    order: -1;
+  }
+
+  .cl-services-grid {
+    gap: 20px;
+  }
+
+  .cl-media-bottom-card {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cl-media-viewport {
+    aspect-ratio: 4 / 3;
+  }
+
+  .cl-service-title {
+    font-size: 17px;
+  }
+
+  .cl-service-header {
+    gap: 12px;
+  }
+
+  .cl-icon-box {
+    display: none;
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .cl-service-item,

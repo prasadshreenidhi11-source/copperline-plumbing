@@ -5,11 +5,22 @@ export default function HeroSection({ isReady }) {
   const videoRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
 
+  // Phones and small tablets get a still photo, so the video is never downloaded there
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 768px)').matches)
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 768px)')
+    const update = () => setIsMobile(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.play().catch(() => {})
     }
-  }, [])
+  }, [isMobile])
 
   // Close menu on outside click
   useEffect(() => {
@@ -19,24 +30,35 @@ export default function HeroSection({ isReady }) {
         setMenuOpen(false)
       }
     }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
     document.addEventListener('click', handler)
-    return () => document.removeEventListener('click', handler)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('click', handler)
+      document.removeEventListener('keydown', onKey)
+    }
   }, [menuOpen])
 
   return (
     <section className={`cl-hero ${isReady ? 'is-ready' : ''}`} id="top">
 
-      {/* ── FULL-VIEWPORT VIDEO BACKGROUND ── */}
+      {/* ── HERO MEDIA: video background on desktop, still photo on mobile ── */}
       <div className="cl-hero__video-wrap" aria-hidden="true">
-        <video
-          ref={videoRef}
-          src="/videos/hero.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="cl-hero__video"
-        />
+        {isMobile ? (
+          <img src="/hero-mobile.webp" alt="" width="1280" height="720" className="cl-hero__video" />
+        ) : (
+          <video
+            ref={videoRef}
+            src="/videos/hero.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="cl-hero__video"
+          />
+        )}
         {/*
           Smooth multi-layer gradient:
           - Bottom radial: warms up bottom corners so badges blend
@@ -59,7 +81,6 @@ export default function HeroSection({ isReady }) {
           <nav className="cl-nav" aria-label="Main navigation">
             <a href="#why">Why us</a>
             <a href="#services">Services</a>
-            <a href="#reviews">Reviews</a>
             <a href="#contact">Contact</a>
           </nav>
 
@@ -80,7 +101,7 @@ export default function HeroSection({ isReady }) {
           {/* Hamburger (mobile only) */}
           <button
             className="hero-nav-hamburger"
-            aria-label="Open menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
           >
@@ -93,7 +114,6 @@ export default function HeroSection({ isReady }) {
           <nav className="hero-nav-mobile-menu" aria-label="Mobile navigation">
             <a href="#why" onClick={() => setMenuOpen(false)}>Why us</a>
             <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
-            <a href="#reviews" onClick={() => setMenuOpen(false)}>Reviews</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
             <a className="cl-btn-cta cl-btn-cta--mobile" href="#contact" onClick={() => setMenuOpen(false)}>
               Book a service →
@@ -141,19 +161,6 @@ export default function HeroSection({ isReady }) {
             <a className="cl-btn-primary" href="#contact">
               Book a service <span aria-hidden="true">→</span>
             </a>
-
-            <div className="cl-trust-inline" aria-label="Trusted by 120K+ customers">
-              <span className="cl-trust-divider" aria-hidden="true" />
-              {/* Shield icon */}
-              <svg className="cl-trust-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#102D50" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.4C17.5 22.15 21 17.25 21 12V6L12 2z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg>
-              <div className="cl-trust-text">
-                <strong>Trusted by</strong>
-                <span>120K+ Customers</span>
-              </div>
-            </div>
           </div>
 
         </div>
@@ -193,7 +200,7 @@ export default function HeroSection({ isReady }) {
             <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
           <div className="cl-badge-text">
-            <strong>100% Satisfaction Guaranteed</strong>
+            <strong>Clean, Tidy Work</strong>
           </div>
         </div>
       </div>
