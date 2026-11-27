@@ -102,7 +102,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 clamp(14px, 2.2vh, 24px);
+  margin: 35px 0 clamp(14px, 2.2vh, 24px);
   font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   font-size: clamp(10px, 0.78vw, 12px);
   font-weight: 700;
