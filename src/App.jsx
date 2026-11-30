@@ -1,8 +1,10 @@
 ﻿import { useEffect, useState } from 'react'
 import Preloader from './Preloader.jsx'
 import HeroSection from './HeroSection.jsx'
-import WhyCopperline from './WhyCopperline.jsx'
+import WhyChooseUs from './WhyChooseUs.jsx';
+import WhyCopperline from './WhyCopperline.jsx';
 import ServicesSection from './ServicesSection.jsx'
+import BranchesSection from './BranchesSection.jsx'
 import CTASection from './CTASection.jsx'
 import Footer from './Footer.jsx'
 
@@ -31,14 +33,18 @@ export default function App() {
           <WhyCopperline />
           {/* 3 */}
           <ServicesSection />
-          {/* TestimonialsSection.jsx is switched off until there are real reviews and figures */}
+          <WhyChooseUs/>
           {/* 4 */}
+          <BranchesSection />
+          {/* TestimonialsSection.jsx is switched off until there are real reviews and figures */}
+          {/* 5 */}
           <CTASection />
         </main>
 
-        {/* 5 */}
+        {/* 6 */}
         <Footer />
       </div>
     </>
   )
 }
+
