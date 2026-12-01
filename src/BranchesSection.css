@@ -59,7 +59,9 @@
   letter-spacing: -0.035em;
   color: var(--cl-navy);
 }
-
+.cl-branches-title span {
+  color: var(--cl-copper);
+}
 .cl-branches-subtitle {
   margin: 0;
   font-family: var(--cl-font);

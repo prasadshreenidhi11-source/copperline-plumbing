@@ -75,9 +75,9 @@ export default function BranchesSection() {
           <p className="cl-branches-eyebrow">
             <span>OUR BRANCHES</span>
           </p>
-          <h2 className="cl-branches-title" id="branches-title">
-            Across Australia
-          </h2>
+         <h2 className="cl-branches-title" id="branches-title">
+  Across <span>Australia</span>
+</h2>
           <p className="cl-branches-subtitle">
             Four branches. Nationwide support. Always nearby.
           </p>
