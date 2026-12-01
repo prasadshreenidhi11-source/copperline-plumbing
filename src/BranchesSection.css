@@ -478,6 +478,15 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
+  .cl-branches-map-stage {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cl-branches-map-canvas {
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: 1376 / 768;
+  }
   .cl-branches-banner {
     flex-direction: column;
     align-items: flex-start;
@@ -501,13 +510,38 @@
     width: 72px;
     height: 52px;
   }
+  .cl-map-hotspot__pin {
+    width: 24px;
+    height: 24px;
+  }
+  .cl-map-hotspot__icon {
+    width: 12px;
+    height: 12px;
+  }
+  .cl-map-hotspot__pulse {
+    width: 40px;
+    height: 40px;
+  }
+  .cl-map-hotspot__pill-label {
+    left: 50%;
+    top: calc(100% + 4px);
+    transform: translateX(-50%);
+    font-size: 9px;
+    padding: 3px 6px;
+    border-radius: 6px;
+  }
   .cl-map-popup {
-    transform: translate(-50%, -100%);
+    position: relative;
     top: auto !important;
-    left: 50% !important;
-    bottom: 10px;
+    left: auto !important;
+    transform: none;
+    width: 100%;
+    margin-top: 16px;
+    animation: none;
   }
   .cl-map-popup__inner {
-    width: 240px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 18px;
   }
 }
