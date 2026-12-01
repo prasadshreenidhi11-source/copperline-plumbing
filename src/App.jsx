@@ -7,6 +7,7 @@ import ServicesSection from './ServicesSection.jsx'
 import BranchesSection from './BranchesSection.jsx'
 import CTASection from './CTASection.jsx'
 import Footer from './Footer.jsx'
+import TestimonialsSection from './TestimonialsSection.jsx';
 
 // All business details below are placeholders for a demo brand.
 export default function App() {
@@ -36,7 +37,7 @@ export default function App() {
           <WhyChooseUs/>
           {/* 4 */}
           <BranchesSection />
-          {/* TestimonialsSection.jsx is switched off until there are real reviews and figures */}
+          <TestimonialsSection/>
           {/* 5 */}
           <CTASection />
         </main>

@@ -483,10 +483,18 @@
     align-items: center;
   }
   .cl-branches-map-canvas {
-    min-height: 0;
-    width: 100%;
-    aspect-ratio: 1376 / 768;
-  }
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1376 / 768;
+  position: relative;
+  overflow: visible;
+}
+
+.cl-branches-map-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
   .cl-branches-banner {
     flex-direction: column;
     align-items: flex-start;
@@ -500,6 +508,17 @@
 }
 
 @media (max-width: 540px) {
+  .cl-branches-map-stage {
+  width: 100%;
+  min-width: 0;
+}
+
+.cl-branches-map-canvas {
+  width: 100%;
+  aspect-ratio: 1376 / 768;
+  min-height: 0;
+  position: relative;
+}
   .cl-branches-list {
     grid-template-columns: 1fr;
   }
