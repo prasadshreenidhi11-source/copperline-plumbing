@@ -457,6 +457,25 @@
   }
 }
 
+/* Large desktop screens: scale the video up to fill available space */
+@media (min-width: 1280px) {
+  .wc-visual {
+    width: min(48vw, 780px);
+    right: calc(max(0px, (100% - var(--cl-max, 1440px)) / 2) + var(--cl-gutter, 24px) * 0.25);
+  }
+}
+
+@media (min-width: 1600px) {
+  .wc-section {
+    min-height: clamp(480px, 56.25vw, 880px);
+  }
+
+  .wc-visual {
+    width: min(50vw, 900px);
+    right: calc(max(0px, (100% - var(--cl-max, 1440px)) / 2));
+  }
+}
+
 /* Phone / narrow tablet: stack copy first, artwork underneath.
    (The artwork used to sit beside the copy as a flex sibling, which squeezed
    the text into the right half and clipped the image.) */
